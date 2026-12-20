@@ -25,7 +25,7 @@ from __future__ import annotations
 import numpy as np
 from PySide6.QtGui import QImage
 
-__all__ = ["render_hillshade", "make_terrain_image"]
+__all__ = ["render_hillshade", "make_terrain_image", "make_height_image"]
 
 
 def render_hillshade(
@@ -128,4 +128,33 @@ def make_terrain_image(
     h, w = rgb.shape[:2]
     img = QImage(rgb.data, w, h, 3 * w, QImage.Format.Format_RGB888)
     # QImage 不持有 numpy 缓冲，必须 copy——否则 numpy 数组回收后图像变黑
+    return img.copy()
+
+
+def make_height_image(dem: np.ndarray) -> QImage:
+    """DEM → 灰度高度图，供 ``HeightFieldGeometry.source`` 用。
+
+    为什么单独一张而不是复用 hillshade 彩图：``HeightFieldGeometry``
+    读的是图片亮度当高程。hillshade 图的亮度已经混了明暗（同一高程
+    在背光坡和迎光坡亮度不同），拿它当高度会得到错乱的地形。
+
+    这里用**线性**映射：高度按 z 直接缩放到 0..255，不做分位拉伸。
+    分位拉伸会改变高程比例，让 1 km 高差看起来和 100 m 一样——
+    地形就不"真"了。
+    """
+    z = np.array(dem, dtype=np.float64)
+    finite = np.isfinite(z)
+    if np.any(finite):
+        z = np.where(finite, z, np.nanmin(z))
+        lo, hi = float(np.nanmin(z)), float(np.nanmax(z))
+    else:
+        z = np.zeros_like(z)
+        lo = hi = 0.0
+
+    span = max(1e-9, hi - lo)
+    gray = ((z - lo) / span * 255.0).clip(0, 255).astype(np.uint8)
+    gray = np.ascontiguousarray(gray)
+
+    h, w = gray.shape
+    img = QImage(gray.data, w, h, w, QImage.Format.Format_Grayscale8)
     return img.copy()

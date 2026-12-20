@@ -481,10 +481,10 @@ def main(argv: list[str] | None = None) -> int:
     provider = RasterImageProvider()
     engine.addImageProvider(RasterImageProvider.PROVIDER_ID, provider)
 
-    # 3D 地形贴图提供器。软件渲染后端不消费 ProceduralMesh 的 normals/colors
-    # 顶点属性（实测有法线和没法线逐像素一致），山体明暗改走贴图。
+    # 3D 地形纹理：hillshade 与灰度高度图落成 PNG（output/terrain_cache/），
+    # QML 走 file:// URL（Qt Quick 3D 的 Texture.source / HeightFieldGeometry
+    # .source 不认 image://）。
     terrain_texture = TerrainTextureProvider()
-    engine.addImageProvider(TerrainTextureProvider.PROVIDER_ID, terrain_texture)
 
     state = AppState(provider, default_input=args.input,
                      terrain_texture=terrain_texture)

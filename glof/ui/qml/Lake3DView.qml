@@ -35,9 +35,13 @@ Item {
     // 0 在这套坐标里是"湖心高程"，画出来会被误解成"湖空了"。
     readonly property bool levelKnown: currentFrame ? currentFrame.levelKnown : false
 
-    // 烘好的山体阴影贴图 URL（image://terrain/...）。空串表示没有，
-    // 材质退回纯色——不假装地形有明暗。
+    // 烘好的山体阴影贴图的 file:// URL（Texture.source 用；它也不认 image://）。
+    // 空串表示没有，材质退回纯色——不假装地形有明暗。
     readonly property string textureUrl: app.lake3d ? app.lake3d.textureUrl : ""
+
+    // 灰度高度图的 file:// URL（HeightFieldGeometry.source 用；它不认 image://）。
+    // 空串时地形不显示。
+    readonly property string heightUrl: app.lake3d ? app.lake3d.heightUrl : ""
 
     // 地形水平方向的总宽度（场景单位）。96 个顶点铺 400 单位。
     readonly property real terrainSize: 400
@@ -128,75 +132,44 @@ Item {
             castsShadow: false
         }
 
+        // 地形贴图（hillshade）。放这里而不是内联在材质里：QML 的三元
+        // 表达式里不能写对象声明，会报 "Expected token ':'"。
+        Texture {
+            id: terrainTex
+            source: root.textureUrl
+            generateMipmaps: true
+            magFilter: Texture.Linear
+        }
+
         // ---- 地形 ----
+        //
+        // 用 HeightFieldGeometry，不用 ProceduralMesh。
+        //
+        // 实测（Qt 6.12，真实 windows 平台）：ProceduralMesh 用 JS 数组构造
+        // positions/indexes 在真实窗口下**完全不渲染**——最小用例（12×12
+        // 正弦网格）也只画出背景色，且没有任何警告。同样代码在 offscreen
+        // 平台能出图，所以之前的冒烟截图是假象，实际运行的应用里 3D 是空的。
+        //
+        // HeightFieldGeometry 是 Qt 自带的地形几何：给一张灰度图，它自己
+        // 生成网格。实测同一环境下正常渲染（probe_heightfield2）。
         Model {
-            geometry: ProceduralMesh {
-                property var hs: root.hasData ? app.lake3d.heights : []
-                property int nRows: root.hasData ? app.lake3d.rows : 0
-                property int nCols: root.hasData ? app.lake3d.cols : 0
-
-                // 高程归一化到场景单位：真实高差可达 2000 m，直接铺会把
-                // 水平方向压成一条线。压缩系数由根节点的 vScale 统一给，
-                // 湖面用同一个值，两者才不会错位。
-                readonly property real zMin: root.hasData ? app.lake3d.zMin : 0
-                readonly property real vScale: root.vScale
-
-                positions: {
-                    var pts = []
-                    if (nRows < 2 || nCols < 2)
-                        return pts
-                    for (var r = 0; r < nRows; ++r)
-                        for (var c = 0; c < nCols; ++c)
-                            pts.push(Qt.vector3d(
-                                (c / (nCols - 1) - 0.5) * root.terrainSize,
-                                (hs[r * nCols + c] - zMin) * vScale,
-                                (r / (nRows - 1) - 0.5) * root.terrainSize))
-                    return pts
-                }
-                // 地形 UV：贴图是按行列铺的，和 positions 同一套索引顺序。
-                uv0s: {
-                    var out = []
-                    if (nRows < 2 || nCols < 2)
-                        return out
-                    for (var r = 0; r < nRows; ++r)
-                        for (var c = 0; c < nCols; ++c)
-                            out.push(Qt.vector2d(c / (nCols - 1), r / (nRows - 1)))
-                    return out
-                }
-                indexes: {
-                    var idx = []
-                    if (nRows < 2 || nCols < 2)
-                        return idx
-                    for (var r = 0; r < nRows - 1; ++r)
-                        for (var c = 0; c < nCols - 1; ++c) {
-                            var a = r * nCols + c
-                            var b = a + 1
-                            var d = a + nCols
-                            var e = d + 1
-                            idx.push(a, d, b, b, d, e)
-                        }
-                    return idx
-                }
+            geometry: HeightFieldGeometry {
+                // 灰度高度图由 Python 侧生成（terrain_texture.make_height_image）
+                source: root.heightUrl
+                smoothShading: true
+                // 水平范围 terrainSize，垂直范围由 vScale 决定：
+                // 灰度图把高程线性映射到 0..255，乘以 terrainSize*0.55/255
+                // 就还原成场景单位。与湖面高度用同一套尺度。
+                extents: Qt.vector3d(root.terrainSize, root.terrainSize * 0.55,
+                                     root.terrainSize)
             }
             materials: PrincipledMaterial {
-                // 山体明暗来自烘好的 hillshade 贴图（见 terrain_texture.py）。
-                //
-                // 为什么不用 normals / 顶点色：实测 Qt 6.12 + software 后端下，
-                // ProceduralMesh 的 normals 和 colors 两个属性都存在、赋值
-                // 也不报错，但画面逐像素不变。贴图走的是标准 PBR 路径，
-                // 软件后端一定支持（probe_3d 里的 Cube 就是靠材质上色的）。
-                //
-                // 没有纹理时退回纯色，不假装地形有明暗。
-                baseColor: "#4a6b52"
-                baseColorMap: Texture {
-                    source: root.textureUrl
-                    generateMipmaps: true
-                    // 只设 magFilter。minFilter 的 LinearMipMapLinear 枚举
-                    // 在这个 Qt 版本的 Texture 上不存在（实测报
-                    // "Unable to assign [undefined] to QQuick3DTexture::Filter"），
-                    // 交给默认值，配合 generateMipmaps 已足够。
-                    magFilter: Texture.Linear
-                }
+                // 山体明暗来自烘好的 hillshade 贴图（terrain_texture.py）。
+                // 用 NoLighting：HeightFieldGeometry 的高程来自图片，
+                // 场景光照方向与图片里的烘培光照对不上，叠起来会双重明暗。
+                baseColor: root.textureUrl !== "" ? "white" : "#4a6b52"
+                baseColorMap: terrainTex
+                lighting: PrincipledMaterial.NoLighting
                 roughness: 1.0
                 metalness: 0.0
             }

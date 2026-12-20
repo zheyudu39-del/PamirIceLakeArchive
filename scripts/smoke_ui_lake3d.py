@@ -49,6 +49,8 @@ from glof.core.lake_3d import (  # noqa: E402
 from glof.ui.app_state import AppState  # noqa: E402
 from glof.ui.image_provider import RasterImageProvider  # noqa: E402
 from glof.ui.lake3d_controller import Lake3DController, build_terrain_grid  # noqa: E402
+from glof.ui.terrain_texture import make_height_image, make_terrain_image  # noqa: E402
+from glof.ui.texture_provider import TerrainTextureProvider  # noqa: E402
 
 QML_DIR = ROOT / "glof" / "ui" / "qml"
 
@@ -290,6 +292,25 @@ def main() -> int:
           src_text[:50] if src_text else "(空)")
 
     check("QML 全程零警告", not warnings, f"{warnings[:3]}" if warnings else "")
+
+    # ---- 7) 地形纹理 URL：必须是 file://（Qt Quick 3D 不认 image://）----
+    print("== 步骤 7 / 地形纹理 file:// URL ==", flush=True)
+    tp = TerrainTextureProvider()
+    tp.set_image(make_terrain_image(dem))
+    tp.set_height_image(make_height_image(dem))
+    tp.bump()
+    tex_url = tp.texture_url()
+    hgt_url = tp.height_url()
+    check("texture_url 是 file://（不是 image://）",
+          tex_url.startswith("file://"), tex_url[:80])
+    check("height_url 是 file://（不是 image://）",
+          hgt_url.startswith("file://"), hgt_url[:80])
+    check("texture PNG 已落盘", Path(QUrl(tex_url).toLocalFile()).is_file(), tex_url[:80])
+    check("height PNG 已落盘", Path(QUrl(hgt_url).toLocalFile()).is_file(), hgt_url[:80])
+    v1 = tex_url
+    tp.bump()
+    check("bump 后 URL 的 ?v= 变了（缓存键）",
+          tp.texture_url() != v1 and "?v=" in tp.texture_url(), tp.texture_url()[-24:])
 
     n_pass = sum(1 for _, ok, _ in _checks if ok)
     print(f"\n共 {len(_checks)} 项断言，通过 {n_pass} 项", flush=True)

@@ -698,22 +698,30 @@ class AppState(QObject):
             return
 
         grid = build_terrain_grid(dem)
-        # 烘山体阴影贴图。软件渲染后端不消费 ProceduralMesh 的 normals/colors
-        # 顶点属性（实测有法线和没法线两张截图逐像素一致），贴图是可靠路径。
+        # 烘山体阴影贴图 + 灰度高度图。两张都落成临时 PNG 的 file:// URL：
+        # Qt Quick 3D 的 Texture.source 和 HeightFieldGeometry.source 都不认
+        # image:// provider URL（实测 requestImage 一次都没被调用）。
         texture_url = ""
+        height_url = ""
         if self._terrain_texture is not None:
             try:
-                from glof.ui.terrain_texture import make_terrain_image
+                from glof.ui.terrain_texture import (
+                    make_height_image,
+                    make_terrain_image,
+                )
 
                 self._terrain_texture.set_image(make_terrain_image(dem))
-                texture_url = f"image://{self._terrain_texture.PROVIDER_ID}/" \
-                              + self._terrain_texture.bump()
+                self._terrain_texture.set_height_image(make_height_image(dem))
+                self._terrain_texture.bump()
+                texture_url = self._terrain_texture.texture_url()
+                height_url = self._terrain_texture.height_url()
             except Exception:  # noqa: BLE001 - 贴图失败只影响观感，不影响数据
                 texture_url = ""
+                height_url = ""
         # 湖心在网格里的归一化位置：QML 据此把湖面放到正确谷底
         seed_x = float(col) / max(1, dem.shape[1])
         seed_y = float(row) / max(1, dem.shape[0])
-        self._lake3d.set_terrain(grid, texture_url, (seed_x, seed_y))
+        self._lake3d.set_terrain(grid, texture_url, (seed_x, seed_y), height_url)
         self._lake3d.set_frames(
             [p.date for p in pts],
             [p.area_km2 for p in pts],

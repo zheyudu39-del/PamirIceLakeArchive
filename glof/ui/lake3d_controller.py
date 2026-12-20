@@ -117,6 +117,7 @@ class Lake3DController(QObject):
         # 空串表示"没有纹理"，QML 退回纯色材质。
         self._texture_url = ""
         self._texture_source = ""
+        self._height_url = ""
         # 湖心在 DEM 网格里的归一化位置（0..1）。QML 据此把湖面放到正确
         # 的谷底位置，而不是场景原点——DEM 窗口的中心不一定是湖心
         # （Kyagar 实测湖心在 col 0.45 / row 0.57）。
@@ -162,6 +163,9 @@ class Lake3DController(QObject):
     def _get_texture_url(self) -> str:
         return self._texture_url
 
+    def _get_height_url(self) -> str:
+        return self._height_url
+
     def _get_seed_x(self) -> float:
         return self._seed_x
 
@@ -191,6 +195,8 @@ class Lake3DController(QObject):
     message = Property(str, _get_message, notify=messageChanged)
     # 地形纹理 URL。换地形时才变，所以挂 readyChanged。
     textureUrl = Property(str, _get_texture_url, notify=readyChanged)
+    # 灰度高度图 URL（HeightFieldGeometry.source）
+    heightUrl = Property(str, _get_height_url, notify=readyChanged)
     # 湖心在网格里的归一化坐标（0..1），用于把湖面放到正确位置
     seedX = Property(float, _get_seed_x, notify=readyChanged)
     seedY = Property(float, _get_seed_y, notify=readyChanged)
@@ -204,6 +210,7 @@ class Lake3DController(QObject):
         grid: dict[str, Any],
         texture_url: str = "",
         seed_xy: tuple[float, float] | None = None,
+        height_url: str = "",
     ) -> None:
         """装载地形网格（``build_terrain_grid`` 的输出）。
 
@@ -221,6 +228,7 @@ class Lake3DController(QObject):
         self._z_max = float(grid["zMax"])
         self._nan_count = int(grid["nanCount"])
         self._texture_url = str(texture_url)
+        self._height_url = str(height_url)
         if seed_xy is not None:
             self._seed_x = float(seed_xy[0])
             self._seed_y = float(seed_xy[1])
@@ -297,6 +305,7 @@ class Lake3DController(QObject):
         self._current_index = -1
         self._level_source = ""
         self._texture_url = ""
+        self._height_url = ""
         self._set_message("")
         self.readyChanged.emit()
         self.framesChanged.emit()
