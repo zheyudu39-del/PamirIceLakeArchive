@@ -1,0 +1,64 @@
+{
+  "frozen": true,
+  "checks": {
+    "no_selection_disables_lake_button": true,
+    "range_0_fitted": true,
+    "range_1_fitted": true,
+    "range_2_fitted": true,
+    "invalid_0_keeps_view_and_reports": true,
+    "invalid_1_keeps_view_and_reports": true,
+    "invalid_2_keeps_view_and_reports": true,
+    "invalid_3_keeps_view_and_reports": true,
+    "panel_overrides_loaded_scene": true,
+    "selected_lake_71_fitted_after_pan": true,
+    "selected_lake_72_fitted_after_pan": true,
+    "panel_overrides_selected_lake": true,
+    "lake_selection_preserved_after_range_locate": true,
+    "deselect_disables_lake_button": true,
+    "switch_back_preserves_location": true,
+    "change_source_preserves_center": true,
+    "locateSearchAreaButton_fits_minimum_width": true,
+    "locateSelectedLakeButton_fits_minimum_width": true
+  },
+  "errors": [],
+  "locations": [
+    {
+      "input": [
+        77.16,
+        35.65,
+        77.22,
+        35.71
+      ],
+      "center": [
+        77.19,
+        35.68000563950306
+      ]
+    },
+    {
+      "input": [
+        74.9,
+        38.3,
+        75.1,
+        38.5
+      ],
+      "center": [
+        74.99999999999997,
+        38.40006916666685
+      ]
+    },
+    {
+      "input": [
+        75.1,
+        37.6,
+        75.5,
+        37.9
+      ],
+      "center": [
+        75.30000000000001,
+        37.75015203064844
+      ]
+    }
+  ],
+  "note": "Offline UI location checks; lake polygons are synthetic fixtures, not a surveyed inventory.",
+  "passed": true
+}

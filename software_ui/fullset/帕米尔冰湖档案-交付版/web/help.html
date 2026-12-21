@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帮助文档 · 喀什冰湖观测工作台（网页演示版）</title>
+<meta name="description" content="喀什冰湖观测工作台网页演示版的完整帮助文档：打开方式、四个页面逐项说明、提取参数怎么调、二维码分享、桌面版安装、常见问题、数据来源与局限。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 19 L8.5 8 L12 13 L15.5 7.5 L22 19 Z' fill='none' stroke='%2329292d' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="js/config.js"></script>
+<style>
+:root{
+  --bg:#f6f6f7; --panel:#ffffff; --border:#e1e1e4; --divider:#eaeaec;
+  --text:#202124; --text2:#626269; --muted:#727279; --accent:#29292d; --soft:#eeeeef;
+  --ok:#256d43; --warn:#8a571b; --warn-bg:#faf4e9; --danger:#b42326; --danger-bg:#fceeee;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-size:14px;line-height:1.75;
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+a{color:var(--accent)}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.4}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px;
+  font-family:Consolas,"Cascadia Mono","Courier New",monospace}
+kbd{background:#fff;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;
+  padding:1px 6px;font-size:12px;font-family:Consolas,monospace}
+
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:12px 24px}
+header.top .mark{width:26px;height:26px;flex:none}
+header.top .name{font-weight:700}
+header.top .sub{color:var(--muted);font-size:12px}
+header.top .sp{flex:1}
+.btn{height:34px;padding:0 14px;border-radius:7px;border:1px solid var(--border);background:#fff;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text);
+  text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#424248}
+
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 80px;display:grid;
+  grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+aside.toc{position:sticky;top:76px;background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 12px;font-size:13px;max-height:calc(100vh - 100px);overflow:auto}
+aside.toc b{display:block;font-size:12px;color:var(--muted);margin:0 6px 8px;letter-spacing:.04em}
+aside.toc a{display:block;padding:5px 8px;border-radius:6px;color:var(--text2);text-decoration:none}
+aside.toc a:hover{background:var(--soft);color:var(--text)}
+aside.toc a.sub{padding-left:18px;font-size:12.5px;color:var(--muted)}
+
+main{min-width:0}
+.hero{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:26px 28px;margin-bottom:20px}
+.hero h1{font-size:26px;margin-bottom:8px}
+.hero p{margin:6px 0;color:var(--text2)}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--text2)}
+
+section{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px 26px;margin-bottom:16px;scroll-margin-top:76px}
+section h2{font-size:18px;margin-bottom:4px}
+section h3{font-size:14.5px;margin:18px 0 6px}
+section h4{font-size:13.5px;margin:12px 0 4px;color:var(--text2)}
+section p{margin:8px 0}
+section ul,section ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.sec-no{display:inline-block;min-width:26px;color:var(--muted);font-weight:700}
+
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+th,td{border:1px solid var(--divider);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;white-space:nowrap}
+td.nowrap{white-space:nowrap}
+
+.note,.warn,.tip{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:13px;border:1px solid}
+.note{background:#f4f6fa;border-color:#dfe5ee}
+.warn{background:var(--warn-bg);border-color:#ecdcc0;color:#5c3d14}
+.tip{background:#f1f7f3;border-color:#d7e7dd;color:#1f5135}
+.note b,.warn b,.tip b{color:inherit}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 46px;border:1px solid var(--divider);
+  border-radius:8px;margin:8px 0;background:var(--bg)}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+
+details{border:1px solid var(--divider);border-radius:8px;margin:8px 0;background:var(--bg);overflow:hidden}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:13.5px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"＋ ";color:var(--muted)}
+details[open]>summary::before{content:"－ "}
+details>div{padding:0 14px 12px;font-size:13px}
+
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;margin:10px 0;font-size:13px}
+.kv dt{color:var(--text2);font-weight:600}
+.kv dd{margin:0}
+
+#toTop{position:fixed;right:22px;bottom:26px;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);
+  background:#fff;cursor:pointer;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:none}
+#toTop.on{display:block}
+
+footer.foot{color:var(--muted);font-size:12px;text-align:center;padding:0 24px 40px}
+
+/* 分享展示版（js/config.js 给 <html> 加 .no-download）：隐藏安装包相关条目 */
+.no-download [data-download-only]{display:none !important}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;padding:18px 14px 60px;gap:14px}
+  aside.toc{position:static;max-height:none}
+  header.top{padding:10px 14px}
+  header.top .sub{display:none}
+  section{padding:18px 16px}
+  .kv{grid-template-columns:1fr}
+}
+@media print{
+  header.top,aside.toc,#toTop{display:none}
+  body{background:#fff;font-size:12px}
+  .wrap{display:block;max-width:none;padding:0}
+  section,.hero{break-inside:avoid;border-color:#ccc;margin-bottom:10px}
+  details{border-color:#ccc}
+  details>div{display:block !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M2 19 L8.5 8 L12 13 L15.5 7.5 L22 19 Z" fill="none" stroke="#29292d" stroke-width="1.6" stroke-linejoin="round"/>
+  </svg>
+  <div>
+    <div class="name">喀什冰湖观测工作台</div>
+    <div class="sub">帮助文档 · 网页演示版（对应桌面版 1.3.0）</div>
+  </div>
+  <div class="sp"></div>
+  <a class="btn" href="index.html">← 返回工作台</a>
+</header>
+
+<div class="wrap">
+<aside class="toc">
+  <b>目录</b>
+  <a href="#start">0　这份文档怎么用</a>
+  <a href="#quick">1　快速开始</a>
+  <a href="#open">2　三种打开方式</a>
+  <a href="#ui">3　界面总览</a>
+  <a href="#home">4　总览页</a>
+  <a href="#analysis">5　观测分析</a>
+  <a class="sub" href="#an-map">5.1 影像区</a>
+  <a class="sub" href="#an-left">5.2 左栏参数</a>
+  <a class="sub" href="#an-bottom">5.3 底部三个面板</a>
+  <a class="sub" href="#an-right">5.4 右栏信息</a>
+  <a href="#series">6　面积时序怎么读</a>
+  <a href="#extract">7　提取参数怎么调</a>
+  <a href="#replay">8　三维回放</a>
+  <a href="#share">9　分享与二维码</a>
+  <a href="#desktop" data-download-only>10　桌面版安装</a>
+  <a href="#faq">11　常见问题</a>
+  <a href="#data">12　数据来源与局限</a>
+  <a href="#glossary">13　术语表</a>
+  <a href="#keys">14　快捷键</a>
+  <a href="#files">15　文件夹结构</a>
+</aside>
+
+<main>
+
+<div class="hero">
+  <h1>帮助文档</h1>
+  <p>这份文档写给第一次打开网页的人。目标是：看完任何一节，都知道屏幕上那个按钮是干什么的、点下去会发生什么。</p>
+  <p>网页演示版内置 2025 年 10 期真实卫星观测，不需要安装、不需要注册、不需要联网检索，打开就能操作。</p>
+  <div class="tagrow">
+    <span class="tag">10 期 Sentinel-2 实测</span>
+    <span class="tag">NDWI 水体提取</span>
+    <span class="tag">面积时序</span>
+    <span class="tag">GLO-30 三维地形</span>
+    <span class="tag">二维码分享</span>
+    <span class="tag" data-download-only>Windows 桌面版下载</span>
+  </div>
+</div>
+
+<!-- ============ 0 ============ -->
+<section id="start">
+  <h2><span class="sec-no">0</span>这份文档怎么用</h2>
+  <p>如果你只想解决一件事，直接跳到对应小节：</p>
+  <table>
+    <tr><th>我想做的事</th><th>看这一节</th></tr>
+    <tr><td>第一次打开，不知道先点哪里</td><td><a href="#quick">1 快速开始</a></td></tr>
+    <tr><td>想让别人也能打开我的网页</td><td><a href="#open">2 三种打开方式</a>、<a href="#share">9 分享与二维码</a></td></tr>
+    <tr><td>看不懂屏幕上某个数字</td><td><a href="#analysis">5 观测分析</a>、<a href="#glossary">13 术语表</a></td></tr>
+    <tr><td>提取出来 0 个水体 / 水体太多太碎</td><td><a href="#extract">7 提取参数怎么调</a></td></tr>
+    <tr><td>曲线为什么有高有低</td><td><a href="#series">6 面积时序怎么读</a></td></tr>
+    <tr><td>三维地形怎么转、怎么播放</td><td><a href="#replay">8 三维回放</a></td></tr>
+    <tr data-download-only><td>安装包怎么装、会不会报毒</td><td><a href="#desktop">10 桌面版安装</a></td></tr>
+    <tr><td>页面打不开、白屏、扫码没反应</td><td><a href="#faq">11 常见问题</a></td></tr>
+  </table>
+  <p class="note"><b>一句话说明局限：</b>这是观测工具，不是预警系统。窗口水体总面积不等于单个湖泊的连续档案；三维回放展示的是地形与观测轮廓，不是水深，也不是溃决或洪水淹没模拟。资料不足时不能据此作出安全结论。</p>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="quick">
+  <h2><span class="sec-no">1</span>快速开始（3 步）</h2>
+  <ol class="steps">
+    <li><b>打开网页。</b>双击 <code>index.html</code>，或在浏览器地址栏输入别人发给你的网址。首屏会显示「正在载入实测示例…」，几秒后出现总览页。</li>
+    <li><b>点「载入实测示例」。</b>在总览页大标题下方，点 <code>▤ 载入实测示例</code>，会切到观测分析页，中间出现卫星影像，下方出现湖泊列表。</li>
+    <li><b>随便点点看。</b>滚轮放大影像、点表格里的一行、拖动底部的面积曲线、点「三维回放」看地形。下面各节会逐项解释。</li>
+  </ol>
+  <p class="tip"><b>提示：</b>整个网页没有任何会改动数据的操作，放心点。所有「提取」「回放」都在你自己的浏览器里算，不会传到任何服务器。</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="open">
+  <h2><span class="sec-no">2</span>三种打开方式（谁能访问）</h2>
+  <table>
+    <tr><th>方式</th><th class="nowrap">怎么启动</th><th>地址</th><th>谁能打开</th></tr>
+    <tr>
+      <td><b>① 直接双击</b></td>
+      <td class="nowrap">双击 <code>index.html</code></td>
+      <td>浏览器地址栏显示 <code>file:///…</code></td>
+      <td>只有这台电脑。数据和功能完全一样。</td>
+    </tr>
+    <tr>
+      <td><b>② 本机服务</b></td>
+      <td class="nowrap">双击 <code>启动网页版.cmd</code>（需要 Python 3）</td>
+      <td><code>http://127.0.0.1:8765/</code></td>
+      <td>只有这台电脑，但地址更像正常网址，适合截图、演示。</td>
+    </tr>
+    <tr>
+      <td><b>③ 局域网</b></td>
+      <td class="nowrap">双击上一级目录的 <code>start_lan_server.cmd</code></td>
+      <td><code>http://&lt;本机IP&gt;:8765/</code>（本机当前是 <code>http://10.120.117.178:8765/</code>）</td>
+      <td>同一 WiFi / 局域网下的手机、平板、别人的电脑。关掉窗口或关机就停。</td>
+    </tr>
+    <tr>
+      <td><b>④ 线上</b></td>
+      <td class="nowrap">已经发布，直接发链接</td>
+      <td><code>https://pamir-glacier-lake-workbench.app.workbuddy.host/?sharecode=76UM3JK6SO</code></td>
+      <td>任何能上网的设备。<b>首次访问必须带完整参数</b>，见第 9 节。</td>
+    </tr>
+  </table>
+  <h3>双击打开时的一个坑</h3>
+  <p>浏览器在 <code>file://</code> 下禁止用 <code>fetch</code> 读本地文件。所以 <code>data/</code> 目录里每份数据都有两份：<code>.bin</code> / <code>.json</code> 供服务方式读取，同名的 <code>.bin.js</code> / <code>scenes.js</code> 供双击打开时读取。页面会自动判断用哪一份，你不用管。</p>
+  <p class="warn"><b>拷贝时注意：</b>必须整个 <code>web</code> 文件夹一起拷。只拷 <code>index.html</code> 会白屏并提示「数据载入失败」。</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="ui">
+  <h2><span class="sec-no">3</span>界面总览</h2>
+  <h3>顶栏</h3>
+  <table>
+    <tr><th>位置</th><th>元素</th><th>作用</th></tr>
+    <tr><td>最左</td><td>喀什冰湖 / PAMIR OBSERVATORY</td><td>品牌标识，点击无特殊功能。</td></tr>
+    <tr><td>中间</td><td>总览 · 观测分析 · 面积时序 · 三维回放</td><td>四个栏目。<b>鼠标停留</b>会呼出该栏目的子菜单，移开自动收起；也可以用 <kbd>Tab</kbd> 聚焦呼出，按 <kbd>Esc</kbd> 收起。直接点击栏目名进入对应页面。</td></tr>
+    <tr><td>右侧</td><td>「本地工作空间」状态</td><td>表示当前数据来自随包示例，不是实时联网检索。</td></tr>
+    <tr><td>右侧</td><td><b>分享</b></td><td>弹出二维码与链接，见第 9 节。手机上也能用。</td></tr>
+    <tr><td>右侧</td><td>帮助</td><td>弹出速览说明，并可打开本文件。</td></tr>
+    <tr data-download-only><td>右侧</td><td>下载安装包</td><td>弹出桌面版安装说明与下载按钮。</td></tr>
+  </table>
+  <p>窄屏（宽度 ≤ 860px，手机竖屏）下，栏目会收进右上角的汉堡按钮：<b>第一次点栏目先展开子菜单，再点一次才进入页面</b>——这是为了避免手机上「点一下就直接跳走」。</p>
+
+  <h3>总览页</h3>
+  <p>从上到下依次是：大标题与两个入口按钮 → 四个指标卡 → 「当前观测」+「分析工具」两张卡 → 下载桌面版卡片 → 关于这个系统 → 底部链接条 → 水面。</p>
+
+  <h3>观测分析页（三栏 + 状态栏）</h3>
+  <table>
+    <tr><th>区域</th><th>内容</th></tr>
+    <tr><td>左栏「工作空间」</td><td>图层开关、检索窗口、时间范围、数据源、提取参数、检索时序按钮。</td></tr>
+    <tr><td>中间</td><td>上方工具条 + 卫星影像画布；下方三个可切换面板：面积时序 / 湖泊列表 / 三维回放。</td></tr>
+    <tr><td>右栏「当前观测」</td><td>影像日期、窗口水体总面积、云量与有效像元、对象检查器、任务说明。</td></tr>
+    <tr><td>最底状态栏</td><td><b>坐标</b>：鼠标在影像上的经纬度；<b>点击</b>：你刚点中的水体编号、面积、经纬度；<b>提取完成</b>：最近一次提取出的水体个数。</td></tr>
+  </table>
+  <p class="note">总览页整页铺了背景图，卡片是毛玻璃质感，底部有水面和雨滴水波纹；切到观测分析页后背景会撤掉、动画停止，避免干扰读图。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="home">
+  <h2><span class="sec-no">4</span>总览页</h2>
+  <h3>两个入口按钮</h3>
+  <table>
+    <tr><th>按钮</th><th>点下去</th></tr>
+    <tr><td>🔍 区域检索</td><td>弹出说明：联网检索是桌面版功能，网页版不提供，并给出安装包下载按钮。</td></tr>
+    <tr><td>▤ 载入实测示例</td><td>切到观测分析页并显示随包的 10 期实测数据。网页版的数据已经预载，这一步只是「进去看」。</td></tr>
+  </table>
+
+  <h3>四个指标卡</h3>
+  <table>
+    <tr><th>指标</th><th>含义</th></tr>
+    <tr><td>当前提取水体（个）</td><td>当前这一期影像、按当前参数提取出的水体个数。改阈值会立刻变。</td></tr>
+    <tr><td>已载入观测（期）</td><td>随包示例的期数，固定 10 期。</td></tr>
+    <tr><td>窗口水体总面积（km²）</td><td>当前这一期、整个检索窗口内所有水体的面积合计。数值取自桌面版随包记录，未重新计算。</td></tr>
+    <tr><td>风险研判状态</td><td>固定显示「待评估」。网页版不做风险判别，也不要把它当作安全结论。</td></tr>
+  </table>
+
+  <h3>当前观测卡</h3>
+  <p>显示当前这一期的影像预览（SWIR / NIR / 绿 假彩色）、数据来源、有效像元占比。点右下角「进入观测分析 →」可直达工作区。</p>
+
+  <h3>分析工具卡（6 项）</h3>
+  <p>卫星影像、水体档案、面积时序、三维地形、水体提取、区域检索。前五项会直接跳到对应面板或聚焦到参数框；「区域检索」是桌面版功能，会弹提示。</p>
+
+  <h3 data-download-only>下载桌面版卡</h3>
+  <p data-download-only>显示文件名、大小（约 234.3 MB）、系统要求。两个按钮：<b>下载 ZIP 便携包</b>（直接下载）和 <b>安装说明</b>（弹窗里含 SHA-256 校验值与安装步骤）。</p>
+
+  <h3>关于这个系统</h3>
+  <p>用文字说明这套工具做什么、内置了哪 10 期数据、观测窗口在哪里、以及三条必须知道的局限。这段文字是静态写在页面里的，搜索引擎不执行脚本也能抓到。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="analysis">
+  <h2><span class="sec-no">5</span>观测分析</h2>
+
+  <h3 id="an-map">5.1　影像区</h3>
+  <table>
+    <tr><th>操作</th><th>效果</th></tr>
+    <tr><td>滚轮</td><td>以鼠标位置为中心缩放。</td></tr>
+    <tr><td>按住拖动</td><td>平移影像。</td></tr>
+    <tr><td>单击影像</td><td>如果点在某个水体上，会选中它：右栏显示它的面积与经纬度，表格对应行高亮，状态栏显示「点击：#编号 · 面积 · 经纬度」。点在空白处则取消选择。</td></tr>
+    <tr><td>右下 ＋ / － / 全图</td><td>放大、缩小、重置为整景铺满。</td></tr>
+    <tr><td>上方「定位范围」</td><td>按左栏填的经纬度范围把影像定位并放大到那块区域。</td></tr>
+    <tr><td>上方「重试」</td><td>重新载入当前这一期影像（载入失败或显示异常时用）。</td></tr>
+    <tr><td>上方「地形视图」</td><td>等价于点底部「三维回放」标签。</td></tr>
+  </table>
+  <p>影像左上角的角标写着「日期 · SWIR / NIR / 绿 · 假彩色」。<b>假彩色</b>的意思是：把短波红外、近红外、绿光三个波段分别当成红、绿、蓝来显示。这样雪和冰会显得很亮，水体偏暗偏蓝，肉眼更容易把湖和雪区分开。</p>
+  <p>画布上叠加的蓝色半透明区域就是「水体提取结果」，可以关掉（左栏取消勾选）只看原始影像。</p>
+
+  <h3 id="an-left">5.2　左栏参数</h3>
+  <h4>01　图层与地形</h4>
+  <ul>
+    <li><b>观测影像</b>：显示/隐藏底图。</li>
+    <li><b>水体提取结果</b>：显示/隐藏提取出的水体叠加层。</li>
+    <li><b>⬡ GLO-30 地形</b>：提示本数据带有 Copernicus GLO-30 地形，三维回放里用。</li>
+  </ul>
+  <h4>02　检索窗口</h4>
+  <p>四个框：西侧经度、东侧经度、南侧纬度、北侧纬度（默认 77.16 / 77.22 / 35.65 / 35.71）。它们描述你要看的矩形范围。填好后点中间的「定位范围」即可跳转放大。要求西经度 &lt; 东经度、南纬度 &lt; 北纬度，否则会提示「范围无效」。</p>
+  <p class="note">网页版里这四个框只用于定位，不会真的去重新检索数据；真正联网检索是桌面版功能。</p>
+  <h4>时间范围 / 分析数据源</h4>
+  <p>原样展示桌面版的检索条件（2025 年、各年 6–9 月消融期、Sentinel-2 L2A 公开数据）。网页版不会按它重新检索，仅作说明。</p>
+  <h4>提取参数（最常用）</h4>
+  <table>
+    <tr><th>参数</th><th class="nowrap">默认</th><th>说明</th></tr>
+    <tr><td>NDWI 阈值</td><td class="nowrap">0.09</td><td>像元的 NDWI 大于这个值才算水体。范围 −1 到 1。详见第 7 节。</td></tr>
+    <tr><td>最小面积 km²</td><td class="nowrap">0.005</td><td>小于这个面积的水体直接丢弃，用来过滤零碎噪点。0.005 km² 约等于 50 个 10 米像元。</td></tr>
+    <tr><td>排除云/雪像元</td><td class="nowrap">勾选</td><td>亮度大于 0.30 的像元不参与提取，避免把云和雪当成水。</td></tr>
+    <tr><td>提取湖泊</td><td>—</td><td>按当前参数重新提取。其实改参数时已经实时重算了，这个按钮用于「确认一下」。</td></tr>
+  </table>
+  <p>参数填错（比如阈值填了 2）时，下方提示会变红、按钮变灰，并告诉你合法范围。</p>
+  <h4>检索时序 / 实测示例 2025 / 恢复记录</h4>
+  <ul>
+    <li><b>检索时序</b>：切到「面积时序」面板（联网检索本身是桌面版功能）。</li>
+    <li><b>实测示例 2025</b>：回到观测分析页查看随包示例。</li>
+    <li><b>恢复记录</b>：桌面版功能，网页版会弹提示。</li>
+  </ul>
+
+  <h3 id="an-bottom">5.3　底部三个面板</h3>
+  <h4>湖泊列表（默认显示）</h4>
+  <table>
+    <tr><th>列</th><th>含义</th></tr>
+    <tr><td>ID</td><td>当前这一期提取出的水体编号，按提取顺序排。换了期次或参数，编号会重排，不代表「同一个湖」。</td></tr>
+    <tr><td>面积 km²</td><td>该水体像元数 × 像元面积（10 m × 10 m）。</td></tr>
+    <tr><td>周长 km</td><td>轮廓长度。</td></tr>
+    <tr><td>平均 NDWI</td><td>该水体内像元的 NDWI 平均值，越高说明越像水。</td></tr>
+    <tr><td>经度 / 纬度</td><td>水体中心点的经纬度（WGS 84）。</td></tr>
+    <tr><td>风险等级</td><td>固定「待评估」。网页版不做风险判别。</td></tr>
+  </table>
+  <p>点一行选中该水体；选中后「定位所选」可用，会把影像放大到它所在位置；「三维回放」切到地形面板。面板上方那行小字写着当前日期、底图类型、提取个数和面积合计。</p>
+  <p>如果表格里一行都没有，会提示「当前参数下没有符合条件的水体」，按第 7 节调参数即可。</p>
+
+  <h4>面积时序</h4>
+  <p>画出 10 期「窗口水体总面积」的折线。鼠标移上去会显示日期与数值；<b>点击某个数据点会直接切到那一期影像</b>。面板上方会列出被剔除的日期与原因（例如「2025-06-15 有效覆盖仅 18%，未达到 95%；不作为完整湖区面积」）。</p>
+
+  <h4>三维回放</h4>
+  <p>见第 8 节。</p>
+
+  <h3 id="an-right">5.4　右栏信息</h3>
+  <table>
+    <tr><th>项</th><th>含义</th></tr>
+    <tr><td>影像日期</td><td>当前显示的是哪一天的卫星观测。</td></tr>
+    <tr><td>窗口水体总面积</td><td>这一期、整个窗口内所有水体面积合计（取自随包记录）。</td></tr>
+    <tr><td>整景云量</td><td>这一景影像整体被云覆盖的百分比。云量高时提取结果可信度下降。</td></tr>
+    <tr><td>有效像元占比</td><td>窗口内读到了有效数据的像元比例。低于 95% 的期次在时序里会被标为「不作为完整湖区面积」。</td></tr>
+    <tr><td>提取水体</td><td>当前参数下提取出的水体个数。</td></tr>
+    <tr><td>对象检查器</td><td>选中水体的编号、面积、经纬度；没选中时显示「未选择水体」。</td></tr>
+    <tr><td>风险评估状态</td><td>固定「待评估」。</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="series">
+  <h2><span class="sec-no">6</span>面积时序怎么读</h2>
+  <p>曲线画的是<b>固定窗口内所有水体的面积合计</b>随时间的变化，共 10 期：</p>
+  <table>
+    <tr><th>日期</th><th class="nowrap">窗口水体总面积 km²</th><th class="nowrap">整景云量 %</th></tr>
+    <tr><td>2025-06-02</td><td>0.0000</td><td>38.20</td></tr>
+    <tr><td>2025-06-05</td><td>0.0461</td><td>18.62</td></tr>
+    <tr><td>2025-06-10</td><td>0.0439</td><td>3.70</td></tr>
+    <tr><td>2025-07-05</td><td>0.0740</td><td>0.08</td></tr>
+    <tr><td>2025-07-12</td><td>0.0006</td><td>57.32</td></tr>
+    <tr><td>2025-07-20</td><td>0.0208</td><td>53.39</td></tr>
+    <tr><td>2025-08-14</td><td>0.1675</td><td>44.39</td></tr>
+    <tr><td>2025-08-21</td><td>0.0380</td><td>1.42</td></tr>
+    <tr><td>2025-09-10</td><td>0.5966</td><td>32.52</td></tr>
+    <tr><td>2025-09-13</td><td>0.1067</td><td>0.17</td></tr>
+  </table>
+  <p class="warn"><b>读图时必须记住三件事：</b>
+    <br>① 这是「窗口内所有水体」的合计，不是某一个湖的面积，也不是冰湖总面积；
+    <br>② 数值直接取自桌面版随包记录，网页版<b>没有</b>重新计算，所以它和你在「湖泊列表」里把面积加起来得到的数可能对不上（列表是浏览器按当前阈值实时提取的）；
+    <br>③ 出现 0 或极小值（例如 2025-06-02）不代表湖泊干涸，可能是当时水面被云/雪遮挡或提取条件不满足，要结合云量和影像判断。</p>
+  <p>为什么时序面板上方会列出这些警告？因为检索时有些日期的影像「有效覆盖不足 95%」，被判定不能代表完整湖区，于是没有纳入曲线，只在警告里列出日期和原因。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="extract">
+  <h2><span class="sec-no">7</span>提取参数怎么调</h2>
+  <h3>NDWI 是什么</h3>
+  <p>NDWI（归一化水体指数）用绿光波段和近红外波段算：<code>(绿 − 近红外) / (绿 + 近红外)</code>，取值在 −1 到 1 之间。水对近红外吸收很强，所以水体像元的 NDWI 明显为正；雪、冰、裸土、植被通常更低或为负。<b>阈值</b>就是「NDWI 大于多少算水」。</p>
+
+  <h3>调参对照表</h3>
+  <table>
+    <tr><th>现象</th><th>怎么调</th><th>原因</th></tr>
+    <tr><td>提取出 0 个水体</td><td>把 NDWI 阈值<b>调低</b>（0.09 → 0.05 → 0），或把最小面积<b>调小</b>（0.005 → 0.001）</td><td>门槛太高，浅水或被薄云盖住的水面达不到。</td></tr>
+    <tr><td>水体太多太碎、满屏小斑点</td><td>把最小面积<b>调大</b>（0.005 → 0.02），阈值<b>调高</b>（0.09 → 0.15）</td><td>过滤掉零散噪点和阴影误判。</td></tr>
+    <tr><td>雪面被当成水</td><td>确认勾选「排除云/雪像元」，阈值调高</td><td>阴影里的雪 NDWI 可能偏高。</td></tr>
+    <tr><td>湖被切掉一半</td><td>阈值调低</td><td>边缘浅水区 NDWI 偏低。</td></tr>
+    <tr><td>整片区域都被判成水</td><td>阈值调高，勾选排除云/雪</td><td>云影或融水导致误判。</td></tr>
+  </table>
+
+  <h3>推荐调试流程</h3>
+  <ol class="steps">
+    <li>先用默认值（阈值 0.09、最小面积 0.005、勾选排除云/雪）看整体效果。</li>
+    <li>在影像上找一处<b>你确定是水</b>的位置（深蓝色、形状规则），看它有没有被提取出来。</li>
+    <li>如果没被提取，阈值每次减 0.02 再看；如果多出一大片不该有的区域，阈值每次加 0.02。</li>
+    <li>形状基本对了之后，再把最小面积调大，把零碎斑点清掉。</li>
+    <li>换一期影像（尤其是云量高的期次）复验一次，确认这套参数不是只对某一天有效。</li>
+  </ol>
+  <p class="warn"><b>重要：</b>网页版的提取是在浏览器里按「NDWI &gt; 阈值 + 排除高亮度像元」重新计算的，<b>与桌面版算法不完全一致</b>，数值仅供演示。要得到和桌面版一致的结果，请使用桌面版。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="replay">
+  <h2><span class="sec-no">8</span>三维回放</h2>
+  <p>把 Copernicus GLO-30 地形竖起来，再把<b>当期实测水体轮廓（蓝色）</b>贴在地形上，逐期播放，直观看到湖面在消融期里怎么变化。</p>
+  <table>
+    <tr><th>控件</th><th>作用</th></tr>
+    <tr><td>生成地形</td><td>第一次进入需要生成一次（会显示「正在生成地形…」），之后直接复用。</td></tr>
+    <tr><td>上一期 / 下一期</td><td>手动切期。</td></tr>
+    <tr><td>播放 / 暂停</td><td>自动逐期回放，播到最后一期会回到第一期继续。</td></tr>
+    <tr><td>速度 1× / 2× / 0.5×</td><td>每期停留时间约 1.2 秒 / 0.6 秒 / 2.4 秒。</td></tr>
+    <tr><td>复位视角</td><td>回到默认观察角度。</td></tr>
+    <tr><td>时间轴滑块</td><td>直接拖到任意一期；右下角显示「第几期 / 共 10 期」。</td></tr>
+    <tr><td>鼠标拖动 / 滚轮</td><td>旋转视角 / 缩放。</td></tr>
+  </table>
+  <p>面板底部会显示当前日期与窗口水体总面积。</p>
+  <p class="warn"><b>别误读：</b>地形高度做了<b>显示压缩</b>（真实高程约 4722–6532 米），画面里的起伏不代表真实坡度；蓝色区域是观测到的水面轮廓，<b>不是水深，也不是溃决或洪水淹没范围</b>。</p>
+  <p class="note">如果三维初始化失败（常见于显卡驱动过旧或浏览器禁用了 WebGL），面板里会直接显示失败原因，其余功能不受影响。</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="share">
+  <h2><span class="sec-no">9</span>分享与二维码</h2>
+  <h3>在哪里</h3>
+  <ul>
+    <li>顶栏右侧的 <b>分享</b> 按钮（带二维码图标）。</li>
+    <li>顶栏「总览」下拉菜单里的 <b>分享网页</b>。</li>
+  </ul>
+  <h3>弹窗里有什么</h3>
+  <table>
+    <tr><th>元素</th><th>作用</th></tr>
+    <tr><td>二维码</td><td>手机相机或微信直接扫，打开的就是下面那个地址。</td></tr>
+    <tr><td>分享地址输入框</td><td><b>可以改</b>。改完二维码实时重新生成，旁边的提示会显示「二维码已更新，共 N 个字符」。</td></tr>
+    <tr><td>复制链接</td><td>复制到剪贴板（弹窗底部也有一个同样的按钮）。浏览器不允许自动复制时会自动选中地址，按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 即可。</td></tr>
+    <tr><td>保存二维码图片</td><td>下载一张 PNG（文件名「喀什冰湖-分享二维码.png」），可以直接贴到 PPT、文档或群里。</td></tr>
+    <tr><td>换成线上地址 / 换成本页地址</td><td>在「你当前打开的地址」和「线上公开地址」之间一键切换。</td></tr>
+  </table>
+
+  <h3>默认填哪个地址</h3>
+  <table>
+    <tr><th>你现在的打开方式</th><th>二维码默认指向</th><th>别人能打开吗</th></tr>
+    <tr><td>双击打开（<code>file://</code>）</td><td>线上地址</td><td>能。弹窗会提醒你「本地文件只有这台电脑能看」。</td></tr>
+    <tr><td>本机 / 局域网（<code>127.0.0.1</code>、<code>10.x</code>、<code>192.168.x</code>）</td><td>当前地址</td><td>只有同一局域网内能打开。弹窗会提醒你这一点。</td></tr>
+    <tr><td>线上地址</td><td>当前地址（含参数）</td><td>能。首次访问必须带完整参数，二维码里已经包含。</td></tr>
+  </table>
+
+  <h3>线上地址为什么要带一串参数</h3>
+  <p>线上地址形如 <code>https://pamir-glacier-lake-workbench.app.workbuddy.host/?sharecode=76UM3JK6SO</code>。这个分享站对<b>第一次访问</b>要求携带 <code>sharecode</code>，不带会返回 403。浏览器拿到凭证后约 30 天内可以直接打开不带参数的域名；换浏览器、换设备或清除 Cookie 后，需要重新用完整链接打开一次。</p>
+  <p>所以：<b>发给别人时，永远发完整链接或二维码</b>，不要只发裸域名。</p>
+
+  <h3>想改成自己的网址</h3>
+  <p>用记事本打开 <code>web/js/share.js</code>，找到这一行改成你的地址即可：</p>
+  <p><code>const ONLINE_URL = 'https://你的域名/';</code></p>
+  <p>改完刷新页面（局域网服务已禁用缓存，刷新即生效）。</p>
+
+  <h3>扫码打不开的排查顺序</h3>
+  <ol>
+    <li>确认手机和电脑连的是<b>同一个 WiFi</b>（局域网地址时）。</li>
+    <li>二维码里的地址是不是 <code>127.0.0.1</code>？手机上的 127.0.0.1 指的是手机自己，必然打不开——点「换成线上地址」，或在输入框里把 <code>127.0.0.1</code> 改成电脑的局域网 IP。</li>
+    <li>电脑防火墙是否放行 8765 端口（见第 11 节）。</li>
+    <li>校园网 / 公司网开启了 AP 隔离：让电脑开移动热点，手机连这个热点，再访问 <code>http://192.168.137.1:8765/</code>。</li>
+    <li>电脑的 IP 变了：重新运行 <code>start_lan_server.cmd</code>，它会打印当前可用的地址。</li>
+  </ol>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="desktop" data-download-only>
+  <h2><span class="sec-no">10</span>桌面版安装</h2>
+  <h3>安装包信息</h3>
+  <table>
+    <tr><th>项</th><th>值</th></tr>
+    <tr><td>文件名</td><td><code>帕米尔冰湖档案-1.3.0-Windows.zip</code></td></tr>
+    <tr><td>大小</td><td>234.3 MB（245,705,215 字节）</td></tr>
+    <tr><td>系统</td><td>Windows 10 / 11（64 位）</td></tr>
+    <tr><td>是否需要 Python</td><td>不需要，运行时已打包在内</td></tr>
+    <tr><td>SHA-256</td><td><code>9b082a8219c0afff84657d299f5061139ea8911cb46c502b114a0c3b4d81454d</code></td></tr>
+  </table>
+
+  <h3>安装步骤</h3>
+  <ol class="steps">
+    <li>在网页上点「下载安装包」或「下载 ZIP 便携包」，等浏览器下完。</li>
+    <li><b>完整解压</b>到任意文件夹（路径里尽量不要有特殊符号；不要直接在压缩包里双击运行）。</li>
+    <li>双击 <code>启动工作台.cmd</code>，或直接运行 <code>软件\帕米尔冰湖档案.exe</code>。</li>
+    <li>首次进入点「载入实测示例」，就能看到和网页版同一批 2025 年观测。</li>
+  </ol>
+
+  <h3>必须知道的三件事</h3>
+  <ul>
+    <li><b><code>_internal</code> 文件夹不能丢。</b>它就在 exe 旁边，里面是运行库和数据。只拷 exe 过去一定启动失败。</li>
+    <li><b>会提示「未知发布者」。</b>程序没有做商业代码签名，Windows 可能弹 SmartScreen：点「更多信息」→「仍要运行」。</li>
+    <li><b>想校验文件是否完整：</b>在 PowerShell 里运行 <code>Get-FileHash .\帕米尔冰湖档案-1.3.0-Windows.zip -Algorithm SHA256</code>，结果应与上表一致。</li>
+  </ul>
+
+  <h3>桌面版比网页版多了什么</h3>
+  <ul>
+    <li><b>联网检索</b>：按经纬度范围和年份，真正去检索并下载 Sentinel-2 影像（单景可能需要数分钟，可随时取消）。</li>
+    <li><b>打开本地影像</b>：用自己下载的影像做提取。</li>
+    <li><b>恢复上次检索</b>：接着上次的任务继续。</li>
+    <li><b>完整 GIS 工作台</b>：网页版被精简掉的那些桌面软件式菜单与工具。</li>
+    <li>提取算法与随包面积记录一致（网页版是浏览器内近似重算）。</li>
+  </ul>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="faq">
+  <h2><span class="sec-no">11</span>常见问题</h2>
+
+  <details open><summary>页面一直显示「正在载入实测示例…」或提示数据载入失败</summary>
+    <div>说明 <code>data/</code> 目录没读到。按顺序检查：<br>① 是不是只拷了 <code>index.html</code>？必须整个 <code>web</code> 文件夹一起拷。<br>② <code>data/scenes.js</code> 和 <code>data/ndwi/*.bin.js</code> 是否还在？<br>③ 如果你是用服务方式打开的，确认服务目录就是 <code>web</code>。<br>④ 换了数据后忘了重新生成 <code>.js</code> 包装：运行上一级目录的 <code>python wrap_data.py</code>。</div>
+  </details>
+
+  <details><summary>双击打开时图片不显示 / 功能不正常</summary>
+    <div>个别浏览器对 <code>file://</code> 限制很严。换成服务方式打开：双击 <code>启动网页版.cmd</code>，或运行 <code>start_lan_server.cmd</code> 后访问提示的地址。Chrome / Edge 一般双击就能正常用。</div>
+  </details>
+
+  <details><summary>提取出来 0 个水体</summary>
+    <div>默认参数是按这批数据标定的（NDWI &gt; 0.09、亮度 ≤ 0.30）。如果当前期次云多或你改过参数，按第 7 节把阈值调低、最小面积调小再试。也可能这一期确实没有满足条件的水面——换一期对比一下。</div>
+  </details>
+
+  <details><summary>表格里的面积加起来，和「窗口水体总面积」对不上</summary>
+    <div>正常现象。表格是浏览器按当前参数<b>实时提取</b>的；「窗口水体总面积」和时序曲线用的是桌面版<b>随包记录</b>，两者算法不完全一致。</div>
+  </details>
+
+  <details><summary>三维回放黑屏 / 提示初始化失败</summary>
+    <div>多半是 WebGL 不可用：显卡驱动太旧、浏览器关掉了硬件加速，或者在远程桌面/虚拟机里。可以试：换 Chrome 或 Edge、在浏览器设置里打开「使用硬件加速模式」、更新显卡驱动。失败时其余功能仍然可用。</div>
+  </details>
+
+  <details><summary>总览页没有雨滴水波纹动画</summary>
+    <div>三种情况会自动降级为静态背景 + CSS 涟漪：WebGL 不可用、相关脚本没加载成功、系统开启了「减少动效」。另外动画只在总览页运行，切到观测分析页会停表并隐藏。</div>
+  </details>
+
+  <details><summary>同 WiFi 的手机打不开我的局域网地址</summary>
+    <div>按顺序排查：<br>① 防火墙：Windows 第一次弹窗时选「允许访问」。没弹过就在<b>管理员</b> PowerShell 里放行：<br><code>New-NetFirewallRule -DisplayName "冰湖工作台" -Direction Inbound -Protocol TCP -LocalPort 8765 -Action Allow</code><br>② AP 隔离：校园网/公司网常见，同网设备互相不可见。绕过办法是电脑开移动热点，手机连热点后访问 <code>http://192.168.137.1:8765/</code>。<br>③ 端口被占：脚本会自动往后找端口（8766、8767…），以它打印出来的地址为准。<br>④ 电脑 IP 变了：重新运行脚本看打印的地址。</div>
+  </details>
+
+  <details><summary>线上链接打开是 403 / 空白</summary>
+    <div>你多半是用了不带 <code>?sharecode=…</code> 的裸域名。首次访问必须用完整链接；之后约 30 天内裸域名可访问。换浏览器或清 Cookie 后要重新用完整链接打开一次。</div>
+  </details>
+
+  <details><summary>手机上点顶栏栏目直接跳页，看不到子菜单</summary>
+    <div>窄屏是抽屉模式：点右上角汉堡打开导航，<b>第一次点栏目只展开子菜单，再点一次才进入页面</b>。这是有意设计的。</div>
+  </details>
+
+  <details data-download-only><summary>下载安装包很慢或中断</summary>
+    <div>包有 234 MB，取决于网络。可以右键下载按钮「另存为」，或用浏览器自带的下载器续传；也可以让对方直接给你这份 ZIP。</div>
+  </details>
+
+  <details><summary>别人搜不到我的网页</summary>
+    <div>能不能被搜索引擎收录，取决于有没有自己的域名和公开托管。当前线上分享链接不适合做收录；要收录需要：自己的域名 → 公开托管 → 放上 <code>robots.txt</code> / <code>sitemap.xml</code> → 到搜索引擎提交。步骤写在上一级目录的《部署与收录指南.md》。</div>
+  </details>
+
+  <details><summary>能不能把网址改成自己的域名</summary>
+    <div>当前分享站不支持自定义域名。要用自己的域名，需要把 <code>web</code> 文件夹（约 30 MB，不含安装包）部署到自己的服务器或静态托管上，然后按《部署与收录指南.md》改 <code>og:image</code>、canonical、<code>robots.txt</code>、<code>sitemap.xml</code>，再修改 <code>js/share.js</code> 里的默认分享地址。</div>
+  </details>
+
+  <details><summary>备案问题</summary>
+    <div>当前 <code>*.app.workbuddy.host</code> 链接不需要你备案，因为域名和服务器都属于平台。用自己的域名并且服务器在中国大陆时，才需要按相关规定办理备案；服务器在境外则不需要，但访问速度可能受影响。</div>
+  </details>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="data">
+  <h2><span class="sec-no">12</span>数据来源与局限</h2>
+  <h3>数据从哪来</h3>
+  <table>
+    <tr><th>项</th><th>内容</th></tr>
+    <tr><td>卫星观测</td><td>Copernicus Sentinel data / Microsoft Planetary Computer，Sentinel-2 L2A（经过大气校正的地表反射率产品）</td></tr>
+    <tr><td>地形</td><td>Copernicus DEM GLO-30（约 30 米分辨率），本数据覆盖 360 × 360 格点，高程范围约 4722–6532 米</td></tr>
+    <tr><td>观测窗口</td><td>东经 77.16°–77.22°、北纬 35.65°–35.71°（帕米尔高原克亚吉尔冰湖一带）</td></tr>
+    <tr><td>影像网格</td><td>EPSG:32643（UTM 43N），10 米分辨率，678 行 × 558 列</td></tr>
+    <tr><td>时间范围</td><td>2025 年消融期 6 月 1 日至 9 月 15 日，最终载入 10 期</td></tr>
+    <tr><td>检索条件</td><td>最大云量 60%、每年最多 60 景（桌面版检索参数，网页版仅展示）</td></tr>
+    <tr><td>原始出处</td><td>桌面版 1.3.0 随包目录 <code>软件/_internal/data/demo2025</code>，数值未改动</td></tr>
+  </table>
+
+  <h3>局限（务必阅读）</h3>
+  <ul>
+    <li><b>窗口水体总面积 ≠ 单个湖泊的连续档案。</b>它是窗口内所有水体面积之和，编号也不跨期次对应。</li>
+    <li><b>三维回放不是水深、不是溃决或洪水淹没模拟。</b>高度做了显示压缩，蓝色只是当期观测到的水面轮廓。</li>
+    <li><b>提取结果依赖参数与影像质量。</b>云、雪、阴影都会造成误判或漏判；网页版算法与桌面版不完全一致，数值仅供演示。</li>
+    <li><b>风险等级固定为「待评估」。</b>本工具不做风险判别，资料不足时不能据此作出安全结论。</li>
+    <li><b>不是实时数据。</b>网页版只包含随包的 2025 年示例，不会自动更新。</li>
+  </ul>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="glossary">
+  <h2><span class="sec-no">13</span>术语表</h2>
+  <table>
+    <tr><th class="nowrap">术语</th><th>解释</th></tr>
+    <tr><td>Sentinel-2</td><td>欧空局的陆地观测卫星，10 米分辨率，多光谱，适合看湖泊、植被、积雪。</td></tr>
+    <tr><td>L2A</td><td>二级产品：已经做过大气校正，反射率接近地表真实情况。</td></tr>
+    <tr><td>SWIR / NIR / 绿</td><td>短波红外 / 近红外 / 绿光三个波段。本页把它们的数值分别当作红、绿、蓝来显示，称为「假彩色」。</td></tr>
+    <tr><td>假彩色</td><td>不是人眼看到的真实颜色，而是为了突出某些地物重新配色的显示方式。</td></tr>
+    <tr><td>NDWI</td><td>归一化水体指数，<code>(绿 − 近红外)/(绿 + 近红外)</code>，用来把水体和其他地物区分开。</td></tr>
+    <tr><td>阈值</td><td>判断「算不算水体」的分界线。</td></tr>
+    <tr><td>GLO-30</td><td>Copernicus 全球 30 米数字高程模型，三维回放的地形来源。</td></tr>
+    <tr><td>消融期</td><td>一年中冰雪融化、湖面变化最明显的时段，这里取 6–9 月。</td></tr>
+    <tr><td>整景云量</td><td>一景影像里被云覆盖的面积比例。</td></tr>
+    <tr><td>有效像元占比</td><td>研究窗口内真正读到有效数据的像元比例。低于 95% 的期次不作为完整湖区面积。</td></tr>
+    <tr><td>检索窗口</td><td>你要研究的矩形经纬度范围。</td></tr>
+    <tr><td>WGS 84 / EPSG:32643</td><td>前者是经纬度坐标系，后者是投影坐标系（UTM 43N），数据网格按它存储。</td></tr>
+    <tr><td>AP 隔离</td><td>无线路由器的一种设置，让连同一个 WiFi 的设备互相不能访问。</td></tr>
+    <tr><td>sharecode</td><td>分享站的访问凭证参数，线上地址首次访问必须携带。</td></tr>
+  </table>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="keys">
+  <h2><span class="sec-no">14</span>快捷键</h2>
+  <table>
+    <tr><th class="nowrap">按键</th><th>作用</th></tr>
+    <tr><td><kbd>F1</kbd></td><td>打开帮助说明</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>关闭弹窗、收起子菜单</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>H</kbd>（或 <kbd>Alt</kbd> + <kbd>Home</kbd>）</td><td>回到总览页</td></tr>
+    <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>在控件间移动焦点；聚焦到顶栏栏目会呼出子菜单</td></tr>
+    <tr><td>鼠标滚轮</td><td>影像区：缩放；三维地形：缩放</td></tr>
+    <tr><td>鼠标拖动</td><td>影像区：平移；三维地形：旋转</td></tr>
+  </table>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="files">
+  <h2><span class="sec-no">15</span>文件夹结构</h2>
+  <table>
+    <tr><th class="nowrap">路径</th><th>内容</th></tr>
+    <tr><td><code>index.html</code></td><td>主页面（总览 + 观测分析）</td></tr>
+    <tr><td><code>help.html</code></td><td>本帮助文档</td></tr>
+    <tr><td><code>css/app.css</code></td><td>全部样式：顶栏、毛玻璃、水面、涟漪、弹窗、响应式</td></tr>
+    <tr><td><code>js/app.js</code></td><td>主程序：视图切换、导航、提取、下载、帮助</td></tr>
+    <tr><td><code>js/data.js</code></td><td>数据加载，自动在 HTTP 与双击打开两种通道间切换</td></tr>
+    <tr><td><code>js/extract.js</code></td><td>浏览器内的 NDWI 水体提取</td></tr>
+    <tr><td><code>js/mapview.js</code> / <code>series.js</code> / <code>terrain.js</code></td><td>影像画布、面积曲线、三维地形</td></tr>
+    <tr><td><code>js/rain.js</code> / <code>ripple.js</code></td><td>PixiJS 雨滴水波纹，失败时退回 CSS 涟漪</td></tr>
+    <tr><td><code>js/share.js</code></td><td>分享弹窗与二维码；默认线上地址在文件顶部</td></tr>
+    <tr><td><code>vendor/</code></td><td>three.js、PixiJS、pixi-filters、二维码生成库（全部本地存放，不依赖外网）</td></tr>
+    <tr><td><code>assets/</code></td><td>背景图 <code>hero.jpg</code> / <code>hero-mobile.jpg</code>，以及给 WebGL 用的 <code>hero-data.js</code></td></tr>
+    <tr><td><code>data/</code></td><td>10 期影像元数据、NDWI 与亮度、地形；每份数据都有 <code>.bin/.json</code> 与 <code>.js</code> 两种形式</td></tr>
+    <tr data-download-only><td><code>downloads/</code></td><td>桌面版 ZIP、SHA-256、<code>package.json</code></td></tr>
+    <tr><td><code>启动网页版.cmd</code></td><td>本机服务（需 Python 3）</td></tr>
+  </table>
+  <p class="note">上一级目录还有 <code>start_lan_server.cmd</code>（局域网服务）与《部署与收录指南.md》。重新导出数据后记得再运行一次 <code>wrap_data.py</code> 生成 <code>.js</code> 包装。</p>
+</section>
+
+</main>
+</div>
+
+<button id="toTop" title="回到顶部" aria-label="回到顶部">↑</button>
+
+<footer class="foot">
+  喀什冰湖观测工作台 · 网页演示版帮助文档 · 数据来源：Copernicus Sentinel data / Microsoft Planetary Computer；地形：Copernicus DEM GLO-30
+</footer>
+
+<script>
+(function () {
+  // 分享展示版：移除安装包相关条目，并重新编号，保证目录和正文连续
+  if (document.documentElement.classList.contains('no-download')) {
+    document.querySelectorAll('[data-download-only]').forEach(function (el) { el.remove(); });
+
+    // 先算出「旧编号 → 新编号」的对照表
+    var map = {}, n = 0;
+    document.querySelectorAll('aside.toc a:not(.sub)').forEach(function (a) {
+      var old = parseInt(a.textContent, 10);
+      if (isNaN(old)) return;
+      n++;
+      map[old] = n;
+    });
+
+    document.querySelectorAll('aside.toc a:not(.sub)').forEach(function (a) {
+      var old = parseInt(a.textContent, 10);
+      if (!isNaN(old) && map[old]) a.textContent = a.textContent.replace(/^\s*\d+/, String(map[old]));
+    });
+
+    // 子条目（5.1 之类）跟着所属章节走
+    document.querySelectorAll('aside.toc a.sub').forEach(function (a) {
+      var m = a.textContent.match(/^\s*(\d+)\.(\d+)/);
+      if (m && map[m[1]]) a.textContent = a.textContent.replace(/^\s*\d+\./, map[m[1]] + '.');
+    });
+
+    // 正文标题编号
+    document.querySelectorAll('main section .sec-no').forEach(function (no) {
+      var old = parseInt(no.textContent, 10);
+      if (!isNaN(old) && map[old]) no.textContent = String(map[old]);
+    });
+
+    // 正文里「第 N 节」这种交叉引用也要跟着改
+    var main = document.querySelector('main');
+    if (main) {
+      var w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+      var nodes = [];
+      while (w.nextNode()) nodes.push(w.currentNode);
+      nodes.forEach(function (t) {
+        t.nodeValue = t.nodeValue.replace(/第\s*(\d+)\s*节/g, function (s, d) {
+          return map[d] ? '第 ' + map[d] + ' 节' : s;
+        });
+      });
+    }
+  }
+
+  var btn = document.getElementById('toTop');
+  function onScroll() { btn.classList.toggle('on', window.scrollY > 400); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  onScroll();
+
+  // 打印时把所有折叠块展开
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details').forEach(function (d) { d.setAttribute('open', ''); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "frozen": true,
+  "native_render": true,
+  "checks": {
+    "restored_real_curve": true,
+    "real_terrain_ready": true,
+    "table_tab_activated": true,
+    "real_lakes_populated": true,
+    "click_row_selects_lake": true,
+    "inspector_uses_displayed_scene": true,
+    "inspector_does_not_invent_rgb": true,
+    "water_layer_hides": true,
+    "water_layer_restores": true,
+    "image_layer_hides": true,
+    "toolbarRunButton_fits_minimum": true,
+    "exampleButton_fits_minimum": true,
+    "restoreSeriesButton_fits_minimum": true,
+    "locateSelectedLakeButton_fits_minimum": true,
+    "parameters_accessible_at_minimum": true,
+    "lake_located": true,
+    "replay_from_list": true,
+    "all_frames_have_observed_masks": true,
+    "next_changes_date": true,
+    "previous_changes_date": true,
+    "automatic_play_advances": true,
+    "pause_stops": true,
+    "terrain_actually_rendered": true,
+    "observed_water_visible": true,
+    "frame_changes_picture": true,
+    "rotation_changes_view": true,
+    "terrain_visible_size": true,
+    "terrain_minimum_size": true,
+    "cache_scoped_by_bounds": true
+  },
+  "errors": [],
+  "provenance": "Bundled, previously downloaded Sentinel-2 observations and Copernicus GLO-30 DEM; no synthetic lake geometry.",
+  "parameter_button": {
+    "visible": true,
+    "x": 115.0,
+    "y": 539.0
+  },
+  "geometry": {
+    "rows": 90,
+    "cols": 90,
+    "zMin": 4723.38232421875,
+    "zMax": 6530.03369140625,
+    "renderer": "CPU orthographic terrain mesh"
+  },
+  "points": 10,
+  "lakes": 8,
+  "frames": 10,
+  "passed": true
+}

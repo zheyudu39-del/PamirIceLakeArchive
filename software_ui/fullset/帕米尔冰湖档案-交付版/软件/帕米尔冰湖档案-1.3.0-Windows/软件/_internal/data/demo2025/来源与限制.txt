@@ -1,0 +1,9 @@
+2025 年实测示例：不是实时图源，也不是人工生成的湖泊数据。
+检索范围 77.16–77.22 E / 35.65–35.71 N，2025-06-01 至 2025-09-15。
+10 期覆盖至少 95% 的 Sentinel-2 L2A 观测；6 个日期覆盖不足或读取失败，详见检索记录。
+水体来自光谱阈值提取，未做现场核验；窗口水体总面积不等于某一湖泊的面积。
+3D 显示实测水体范围与真实 DEM；不计算水深，不模拟溃决。
+影像：Contains modified Copernicus Sentinel data 2025，Microsoft Planetary Computer 公共数据集。
+DEM：Copernicus DEM GLO-30，© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+数据与许可：https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a
+https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30

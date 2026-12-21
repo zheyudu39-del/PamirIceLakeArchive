@@ -1,0 +1,16 @@
+帕米尔冰湖档案 1.3.0 · Windows 便携版
+
+安装步骤
+1. 完整解压本压缩包到任意文件夹（路径尽量不含特殊字符）。
+2. 打开解压后的文件夹，双击「启动工作台.cmd」，或直接双击「软件\帕米尔冰湖档案.exe」。
+3. 首次进入后，点击「载入实测示例」，即可查看随包附带的 2025 年真实卫星观测。
+
+注意事项
+- 「软件」文件夹内的 _internal 目录是程序运行必需的，不能只拷贝 exe。
+- 无需安装 Python，不需要 Google API 或会员。
+- 程序未使用商业代码签名证书，Windows 可能提示未知发布者，选择「更多信息 → 仍要运行」。
+- 启动脚本使用独立数据目录 %LOCALAPPDATA%\KashgarLakeMinimalUI。
+
+数据来源
+卫星观测：Copernicus Sentinel data / Microsoft Planetary Computer
+地形：Copernicus DEM GLO-30

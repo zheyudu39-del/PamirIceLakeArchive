@@ -1,0 +1,14 @@
+[
+  {
+    "name": "frozen-workflow",
+    "exit_code": 0
+  },
+  {
+    "name": "frozen-render",
+    "exit_code": 0
+  },
+  {
+    "name": "frozen-location",
+    "exit_code": 0
+  }
+]
