@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喀什冰湖观测工作台 · 帕米尔冰湖卫星影像与面积时序</title>
+<meta name="description" content="喀什冰湖观测工作台：面向帕米尔高原冰湖的遥感观测工具。用 Sentinel-2 卫星影像逐期查看冰湖，按 NDWI 提取水体轮廓并统计面积，画出面积时序曲线，并在 GLO-30 地形上三维回放。网页版内置 2025 年 10 期实测示例。">
+<meta name="keywords" content="帕米尔冰湖,冰湖观测,Sentinel-2,NDWI 水体提取,冰湖面积时序,克亚吉尔冰湖,GLO-30 地形,冰川湖遥感,冰湖监测,喀什冰湖">
+<meta name="robots" content="index,follow">
+<meta name="author" content="喀什冰湖观测工作台">
+<meta name="theme-color" content="#12161f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 19 L8.5 8 L12 13 L15.5 7.5 L22 19 Z' fill='none' stroke='%2329292d' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- 分享卡片。绑定自己的域名后，运行 make_seo.py <域名> 会把 og:image / url 改成绝对地址 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="喀什冰湖观测工作台">
+<meta property="og:title" content="喀什冰湖观测工作台 · 帕米尔冰湖卫星影像与面积时序">
+<meta property="og:description" content="用 Sentinel-2 卫星影像逐期提取冰湖水体，统计面积时序，并在地形上三维回放。">
+<meta property="og:image" content="assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="喀什冰湖观测工作台">
+<meta name="twitter:description" content="帕米尔冰湖遥感观测：卫星影像、水体提取、面积时序、三维地形回放。">
+<meta name="twitter:image" content="assets/hero.jpg">
+
+<script type="application/ld+json" id="ldJson">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "喀什冰湖观测工作台",
+  "alternateName": "帕米尔冰湖观测工作台",
+  "applicationCategory": "ScientificApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-CN",
+  "description": "面向帕米尔高原冰湖的遥感观测工具：用 Sentinel-2 卫星影像逐期查看冰湖，按 NDWI 提取水体并统计面积，生成面积时序曲线，并在 GLO-30 地形上三维回放。",
+  "image": "assets/hero.jpg",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="js/config.js"></script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- 顶部栏：悬停呼出子菜单 -->
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 19 L8.5 8 L12 13 L15.5 7.5 L22 19 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand-text">
+      <div class="brand-name">喀什冰湖</div>
+      <div class="brand-sub">PAMIR OBSERVATORY</div>
+    </div>
+  </div>
+
+  <nav class="nav" id="mainNav">
+    <!-- 总览 -->
+    <div class="nav-group" data-view="home">
+      <button class="nav-item active" data-view="home" aria-haspopup="true" aria-expanded="false">
+        <span class="ico">⌂</span><span class="nav-label">总览</span><svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-drop" role="menu">
+        <button class="drop-item" role="menuitem" data-act="home-summary"><span class="di-ico">📊</span><span class="di-text"><b>观测摘要</b><i>当前观测与关键指标</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="home-tools"><span class="di-ico">🧰</span><span class="di-text"><b>分析工具</b><i>6 项工具入口</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="home-share"><span class="di-ico">📱</span><span class="di-text"><b>分享网页</b><i>二维码与链接</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="home-help"><span class="di-ico">❓</span><span class="di-text"><b>使用帮助</b><i>完整帮助文档</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="home-download"><span class="di-ico">⬇</span><span class="di-text"><b>下载桌面版</b><i>Windows 便携包</i></span></button>
+      </div>
+    </div>
+
+    <!-- 观测分析 -->
+    <div class="nav-group" data-view="analysis">
+      <button class="nav-item" data-view="analysis" aria-haspopup="true" aria-expanded="false">
+        <span class="ico">▣</span><span class="nav-label">观测分析</span><svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-drop" role="menu">
+        <button class="drop-item" role="menuitem" data-act="an-image"><span class="di-ico">🖼</span><span class="di-text"><b>卫星影像</b><i>观测影像与提取轮廓</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="an-lakes"><span class="di-ico">▤</span><span class="di-text"><b>水体档案</b><i>当前景的水体与属性</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="an-params"><span class="di-ico">💧</span><span class="di-text"><b>提取参数</b><i>NDWI 阈值与最小面积</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="an-range"><span class="di-ico">🎯</span><span class="di-text"><b>检索窗口</b><i>按经纬度定位范围</i></span></button>
+        <div class="drop-sep"></div>
+        <button class="drop-item" role="menuitem" data-act="an-fit"><span class="di-ico">◎</span><span class="di-text"><b>全图显示</b><i>重置影像缩放</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="an-open"><span class="di-ico">📂</span><span class="di-text"><b>打开本地影像</b><i class="di-tag">桌面版</i></span></button>
+      </div>
+    </div>
+
+    <!-- 面积时序 -->
+    <div class="nav-group" data-view="series">
+      <button class="nav-item" data-view="series" aria-haspopup="true" aria-expanded="false">
+        <span class="ico">📈</span><span class="nav-label">面积时序</span><svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-drop" role="menu">
+        <button class="drop-item" role="menuitem" data-act="se-chart"><span class="di-ico">📈</span><span class="di-text"><b>面积曲线</b><i>固定窗口 10 期面积变化</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="se-latest"><span class="di-ico">⏭</span><span class="di-text"><b>跳到最新一期</b><i>2025-09-13</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="se-first"><span class="di-ico">⏮</span><span class="di-text"><b>跳到最早一期</b><i>2025-06-02</i></span></button>
+        <div class="drop-sep"></div>
+        <button class="drop-item" role="menuitem" data-act="se-query"><span class="di-ico">🔍</span><span class="di-text"><b>联网检索时序</b><i class="di-tag">桌面版</i></span></button>
+      </div>
+    </div>
+
+    <!-- 三维回放 -->
+    <div class="nav-group" data-view="replay">
+      <button class="nav-item" data-view="replay" aria-haspopup="true" aria-expanded="false">
+        <span class="ico">⬡</span><span class="nav-label">三维回放</span><svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-drop" role="menu">
+        <button class="drop-item" role="menuitem" data-act="rp-view"><span class="di-ico">⬡</span><span class="di-text"><b>地形回放</b><i>地形叠加当期实测水体</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="rp-play"><span class="di-ico">▶</span><span class="di-text"><b>播放 / 暂停</b><i>逐期自动回放</i></span></button>
+        <button class="drop-item" role="menuitem" data-act="rp-reset"><span class="di-ico">⟲</span><span class="di-text"><b>复位视角</b><i>恢复默认观察角度</i></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="topbar-right">
+    <span class="status" id="statusText"><i class="dot"></i>本地工作空间</span>
+    <button class="btn btn-ghost keep-mobile" id="btnShare" title="分享网页（二维码）">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span class="btn-label">分享</span>
+    </button>
+    <button class="btn btn-ghost" id="btnHelp">帮助</button>
+    <button class="btn btn-primary" id="btnDownload">下载安装包</button>
+  </div>
+
+  <button class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<!-- 菜单栏 / 工具栏：桌面软件式冗余条，功能已并入顶栏下拉菜单，网页版移除 -->
+
+<!-- ============ 总览 ============ -->
+<main class="view active" id="view-home">
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>观测总览</h1>
+      <p class="sub">帕米尔高原 · 从每一期影像，认识冰湖的变化。</p>
+      <div class="home-actions">
+        <button class="btn btn-hero" id="homeQuery">🔍 区域检索</button>
+        <button class="btn btn-hero-solid" id="homeExample">▤ 载入实测示例</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="home-page">
+    <section class="stats" id="homeStats">
+      <div class="stat"><div class="stat-label">当前提取水体</div><div class="stat-value"><b id="statLakes">—</b><span>个</span></div></div>
+      <div class="stat"><div class="stat-label">已载入观测</div><div class="stat-value"><b id="statScenes">—</b><span>期</span></div></div>
+      <div class="stat"><div class="stat-label">窗口水体总面积</div><div class="stat-value"><b id="statArea">—</b><span>km²</span></div></div>
+      <div class="stat"><div class="stat-label">风险研判状态</div><div class="stat-value warn" id="statRisk">待评估</div></div>
+    </section>
+
+    <div class="home-grid">
+      <section class="card observe">
+        <div class="card-head">
+          <h2>当前观测</h2>
+          <span class="muted" id="homeDate">—</span>
+        </div>
+        <div class="observe-img" id="homeImgWrap">
+          <img id="homeImg" alt="当前观测影像预览">
+          <span class="chip" id="homeChip">SWIR / NIR / 绿 · 假彩色</span>
+        </div>
+        <div class="kv">
+          <div><div class="kv-label">数据来源</div><div class="kv-value" id="homeSource">Sentinel-2 L2A / Planetary Computer</div></div>
+          <div class="right"><div class="kv-label">有效像元</div><div class="kv-value" id="homeValid">—</div></div>
+        </div>
+        <div class="card-foot">
+          <span class="muted">当前景提取结果 · 需结合影像质量复核</span>
+          <button class="link" id="homeEnter">进入观测分析 →</button>
+        </div>
+      </section>
+
+      <section class="card tools" id="homeTools">
+        <div class="card-head"><h2>分析工具</h2><span class="muted" id="toolCount">6 项工具</span></div>
+        <button class="tool-entry" data-goto="analysis"><span class="ico">🖼</span><span class="te-text"><b>卫星影像</b><i>观测影像与提取轮廓</i></span><span class="chev">›</span></button>
+        <button class="tool-entry" data-goto="lakes"><span class="ico">▤</span><span class="te-text"><b>水体档案</b><i>当前景的水体与属性</i></span><span class="chev">›</span></button>
+        <button class="tool-entry" data-goto="series"><span class="ico">📈</span><span class="te-text"><b>面积时序</b><i>固定窗口的面积变化</i></span><span class="chev">›</span></button>
+        <button class="tool-entry" data-goto="replay"><span class="ico">⬡</span><span class="te-text"><b>三维地形</b><i>地形叠加与逐期回放</i></span><span class="chev">›</span></button>
+        <button class="tool-entry" data-goto="params"><span class="ico">💧</span><span class="te-text"><b>水体提取</b><i>NDWI 阈值与最小面积</i></span><span class="chev">›</span></button>
+        <button class="tool-entry" data-goto="query"><span class="ico">🎯</span><span class="te-text"><b>区域检索</b><i>按经纬度与年份检索</i></span><span class="chev">›</span></button>
+      </section>
+    </div>
+
+    <section class="card download-card" id="homeDownloadCard">
+      <div class="download-main">
+        <h2>下载桌面版安装包</h2>
+        <p class="muted">网页演示版只包含随包的 2025 年实测示例。联网检索、打开本地影像、完整 GIS 工作台请使用 Windows 桌面版。</p>
+        <div class="download-meta" id="downloadMeta">正在读取安装包信息…</div>
+      </div>
+      <div class="download-side">
+        <a class="btn btn-primary btn-lg" id="homeDownload" href="downloads/帕米尔冰湖档案-1.3.0-Windows.zip" download>⬇ 下载 ZIP 便携包</a>
+        <button class="btn btn-outline" id="homeDownloadInfo">安装说明</button>
+      </div>
+    </section>
+
+    <section class="card about-card" id="homeAbout">
+      <div class="card-head"><h2>关于这个系统</h2><span class="muted">数据与方法说明</span></div>
+      <p>喀什冰湖观测工作台是一个面向帕米尔高原冰湖的遥感观测工具。它用公开的 Sentinel-2 L2A 卫星影像逐期查看冰湖，按 NDWI 归一化水体指数提取水体轮廓并统计面积，把固定窗口内的面积变化画成时序曲线，再把 Copernicus GLO-30 地形与当期实测水体叠在一起做三维回放。</p>
+      <p>本页是网页演示版，内置 2025 年消融期（6 月 1 日至 9 月 15 日）共 10 期实测示例，观测窗口为东经 77.16°–77.22°、北纬 35.65°–35.71°，即帕米尔高原克亚吉尔冰湖一带。打开网页就能缩放平移影像、查看每个水体的面积与经纬度、改阈值重新提取、逐期回放地形，不需要安装任何东西。</p>
+      <p data-download-only>联网检索、打开本地影像等完整功能属于 Windows 桌面版，可在上方下载安装包。</p>
+      <p class="about-limit">需要说明的局限：窗口水体总面积不等于单个湖泊的连续档案；三维回放展示的是地形与观测轮廓，不是水深，也不是溃决或洪水淹没模拟。资料不足时，不能据此作出安全结论。</p>
+    </section>
+
+    <div class="home-links">
+      <button class="link" data-goto="analysis">工作空间</button>
+      <button class="link" data-goto="open">导入影像</button>
+      <button class="link" data-goto="restore">恢复上次检索</button>
+      <button class="link" data-goto="help">数据说明</button>
+      <span class="spacer"></span>
+      <span class="muted">SENTINEL-2 / GLO-30</span>
+    </div>
+    <p class="fineprint">统计来自当前载入数据。窗口总面积不等于单湖连续档案；三维展示地形与观测轮廓，不是水深或溃决模拟。</p>
+  </div>
+
+  <!-- 底部水面：与背景图下缘的湖面衔接 -->
+  <div class="water" aria-hidden="true">
+    <svg class="wave wave-1" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,64 C120,96 240,32 360,64 C480,96 600,32 720,64 C840,96 960,32 1080,64 C1200,96 1320,32 1440,64 L1440,120 L0,120 Z"/>
+    </svg>
+    <svg class="wave wave-2" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,72 C160,40 320,104 480,72 C640,40 800,104 960,72 C1120,40 1280,104 1440,72 L1440,120 L0,120 Z"/>
+    </svg>
+    <svg class="wave wave-3" viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,80 C180,104 300,56 480,80 C660,104 780,56 960,80 C1140,104 1260,56 1440,80 L1440,120 L0,120 Z"/>
+    </svg>
+    <div class="water-body"></div>
+  </div>
+</main>
+
+<!-- ============ 观测分析 ============ -->
+<main class="view" id="view-analysis">
+  <div class="workspace">
+    <!-- 左栏 -->
+    <aside class="side-left">
+      <div class="side-title">工作空间</div>
+      <div class="side-scroll">
+        <div class="region-card">
+          <div class="region-name">高山冰湖 · 观察窗口</div>
+          <div class="region-sub">SENTINEL-2 / WGS 84</div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-head">01　图层与地形</div>
+          <label class="layer"><input type="checkbox" id="layerImage" checked><span>观测影像</span></label>
+          <label class="layer"><input type="checkbox" id="layerWater" checked><span>水体提取结果</span></label>
+          <div class="layer-sub" id="layerDem">⬡ GLO-30 地形</div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-head">02　检索窗口</div>
+          <div class="field-grid">
+            <div class="field"><label>西侧经度 °E</label><input id="bboxW" value="77.16"></div>
+            <div class="field"><label>东侧经度 °E</label><input id="bboxE" value="77.22"></div>
+            <div class="field"><label>南侧纬度 °N</label><input id="bboxS" value="35.65"></div>
+            <div class="field"><label>北侧纬度 °N</label><input id="bboxN" value="35.71"></div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-head">时间范围</div>
+          <div class="year-row">
+            <input id="yearFrom" value="2025"><span>至</span><input id="yearTo" value="2025">
+          </div>
+          <div class="muted small">各年份 6–9 月消融期</div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-head">分析数据源</div>
+          <select id="sourceSelect"><option>Sentinel-2 L2A · 公开数据</option></select>
+          <div class="muted small">逐期检索、逐景显示，单景可能需要数分钟，可随时取消。</div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-head">提取参数</div>
+          <div class="field-grid">
+            <div class="field"><label>NDWI 阈值</label><input id="paramThreshold" value="0.09"></div>
+            <div class="field"><label>最小面积 km²</label><input id="paramMinArea" value="0.005"></div>
+          </div>
+          <label class="layer small-gap"><input type="checkbox" id="paramCloud" checked><span>排除云/雪像元（亮度 &gt; 0.30）</span></label>
+          <button class="btn btn-outline full" id="btnExtract">提取湖泊</button>
+          <div class="muted small" id="extractHint">网页版在浏览器内按 NDWI 阈值重新提取，与桌面版算法不完全一致，数值仅供演示。</div>
+        </div>
+
+        <div class="sec">
+          <button class="btn btn-outline full" id="btnSeries">检索时序</button>
+          <div class="muted small">已载入 10 期实测观测</div>
+          <div class="btn-row">
+            <button class="btn btn-outline" id="btnExample">实测示例 2025</button>
+            <button class="btn btn-outline" id="btnRestore">恢复记录</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 中间 -->
+    <section class="center">
+      <div class="center-top">
+        <select id="mapSource"><option>观测影像 · 2D</option></select>
+        <button class="btn btn-ghost" id="btnTerrainView">地形视图</button>
+        <span class="spacer"></span>
+        <button class="btn btn-outline" id="btnLocateRange">定位范围</button>
+        <button class="btn btn-outline" id="btnRetry">重试</button>
+      </div>
+
+      <div class="map-wrap" id="mapWrap">
+        <canvas id="mapCanvas"></canvas>
+        <div class="map-badge" id="mapBadge">—</div>
+        <div class="map-zoom">
+          <button id="zoomIn">＋</button>
+          <button id="zoomOut">－</button>
+          <button id="zoomFit">全图</button>
+        </div>
+        <div class="map-credit">Copernicus Sentinel data / Microsoft Planetary Computer</div>
+      </div>
+
+      <div class="tabs" id="bottomTabs">
+        <button class="tab" data-tab="series">面积时序 <b id="tabSeriesCount">10</b></button>
+        <button class="tab active" data-tab="lakes">湖泊列表</button>
+        <button class="tab" data-tab="replay">三维回放</button>
+      </div>
+
+      <!-- 底部面板：时序 -->
+      <div class="panel" id="panel-series">
+        <div class="panel-row">
+          <button class="btn btn-primary" id="btnSeriesRun">检索时序</button>
+          <span class="muted" id="seriesNote">已载入随包附带的 2025 年实测示例，共 10 期；不是实时影像。</span>
+        </div>
+        <div class="warn-list" id="seriesWarnings"></div>
+        <div class="chart-wrap"><canvas id="seriesCanvas"></canvas></div>
+      </div>
+
+      <!-- 底部面板：湖泊列表 -->
+      <div class="panel active" id="panel-lakes">
+        <div class="panel-row">
+          <button class="btn btn-ghost" data-notice="联网检索">联网检索</button>
+          <button class="btn btn-ghost" data-notice="打开本地影像">本地影像</button>
+          <button class="btn btn-ghost" id="btnExample2">示例</button>
+          <button class="btn btn-ghost" data-notice="提取已下载影像">提取已下载</button>
+          <button class="btn btn-ghost" id="btnLocateLake" disabled>定位所选</button>
+          <button class="btn btn-ghost" id="btnLake3d">三维回放</button>
+        </div>
+        <div class="muted small" id="lakeSummary">—</div>
+        <div class="table-wrap">
+          <table class="lake-table">
+            <thead><tr>
+              <th>ID</th><th>面积 km²</th><th>周长 km</th><th>平均NDWI</th><th>经度</th><th>纬度</th><th>风险等级</th>
+            </tr></thead>
+            <tbody id="lakeBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 底部面板：三维回放 -->
+      <div class="panel" id="panel-replay">
+        <div class="panel-row">
+          <button class="btn btn-outline" id="btnGenTerrain">生成地形</button>
+          <button class="btn btn-outline" id="btnPrev">上一期</button>
+          <button class="btn btn-primary" id="btnPlay">播放</button>
+          <button class="btn btn-outline" id="btnNext">下一期</button>
+          <select id="playSpeed"><option value="1200">1×</option><option value="600">2×</option><option value="2400">0.5×</option></select>
+          <button class="btn btn-outline" id="btnResetView">复位视角</button>
+        </div>
+        <div class="muted small">Sentinel-2 实测水体轮廓（蓝色）叠加 Copernicus GLO-30 地形；面积为检索窗口内水体总面积。</div>
+        <div class="terrain-wrap" id="terrainWrap">
+          <canvas id="terrainCanvas"></canvas>
+          <div class="terrain-hint">拖动旋转 · 滚轮缩放</div>
+        </div>
+        <div class="replay-foot">
+          <b id="replayDate">—</b>
+          <span id="replayArea">—</span>
+          <span class="muted">蓝色：当期实测水体</span>
+          <span class="spacer"></span>
+          <span class="muted" id="replayIndex">—</span>
+        </div>
+        <input type="range" id="replaySlider" min="0" max="9" value="0">
+        <div class="muted small">拖动旋转、滚轮缩放；时间轴逐期查看，地形高度是显示的压缩，不是水深或洪水淹没范围。</div>
+      </div>
+    </section>
+
+    <!-- 右栏 -->
+    <aside class="side-right">
+      <div class="side-title">当前观测</div>
+      <div class="side-scroll">
+        <div class="insp-block">
+          <div class="insp-label">影像日期</div>
+          <div class="insp-big" id="inspDate">—</div>
+          <div class="muted small" id="inspSource">Sentinel-2 L2A / Planetary Computer</div>
+        </div>
+
+        <div class="insp-block">
+          <div class="insp-label">窗口水体总面积</div>
+          <div class="insp-big"><span id="inspArea">—</span><small> km²</small></div>
+          <div class="muted small">当前窗口 · 当前观测的提取结果</div>
+          <div class="kvline"><span>整景云量</span><b id="inspCloud">—</b></div>
+          <div class="kvline"><span>有效像元占比</span><b id="inspValid">—</b></div>
+          <div class="kvline"><span>提取水体</span><b id="inspLakes">—</b></div>
+        </div>
+
+        <div class="insp-block">
+          <div class="insp-label">对象检查器</div>
+          <div class="insp-obj" id="inspObj">未选择水体</div>
+          <button class="btn btn-outline full" id="btnLocateSelected" disabled>◎ 定位所选对象</button>
+          <div class="kvline"><span>风险评估状态</span><b>待评估</b></div>
+          <div class="muted small" id="inspObjNote">当前栅格用于查看提取结果。资料不足时，不能据此作出安全结论。</div>
+        </div>
+
+        <div class="insp-block">
+          <div class="insp-label">最新观测任务</div>
+          <div class="muted small">网页演示版不联网检索。载入示例后，可逐期查看 10 期实测影像、提取水体并回放地形。</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- 状态栏 -->
+<footer class="statusbar">
+  <span id="sbCoord">坐标：—</span>
+  <span id="sbClick">点击：—</span>
+  <span class="spacer"></span>
+  <span id="sbExtract">提取完成：—</span>
+</footer>
+
+<!-- 弹窗 -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">提示</h3>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="loading" id="loading"><div class="spinner"></div><span id="loadingText">正在载入实测示例…</span></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/pixi.min.js"></script>
+<script src="vendor/pixi-filters.min.js"></script>
+<script src="assets/hero-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/extract.js"></script>
+<script src="js/mapview.js"></script>
+<script src="js/series.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/ripple.js"></script>
+<script src="js/rain.js"></script>
+<script src="vendor/qrcode.min.js"></script>
+<script src="js/share.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

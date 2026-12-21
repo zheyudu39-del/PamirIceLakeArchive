@@ -1,0 +1,18 @@
+{
+  "frozen": true,
+  "live_satellite": false,
+  "checks": {
+    "sample_raster_and_extraction": true,
+    "main_qml": true,
+    "map_table_selection": true,
+    "satellite_boundaries": true,
+    "keyless_analysis_default": true,
+    "local_screenshot": true,
+    "no_listening_tcp_ports": true,
+    "no_webengine_loaded": true
+  },
+  "errors": [],
+  "lakes": 1,
+  "listening_ports": [],
+  "passed": true
+}

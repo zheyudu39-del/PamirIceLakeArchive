@@ -1,0 +1,193 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "frozen": false,
+      "scenario": "idle",
+      "runtime": "D:\\Harness_Work_ZCode\\PamirIceLakeArchive-main\\output\\关闭验证\\1.3.0\\source-idle用户数据",
+      "checks": {
+        "worker_entered": true,
+        "window_hidden_immediately": true,
+        "close_handler_nonblocking": true,
+        "no_pending_terrain": true,
+        "process_exited_within_5_seconds": true
+      },
+      "errors": [],
+      "note": "Blocked reads are injected regression fixtures; no measured lake values are asserted.",
+      "expected_saved_points": [],
+      "close_requested_at": 1794733050.5557272,
+      "recovery_stem": "",
+      "normal_teardown": true,
+      "exit_code": 0,
+      "exit_after_close_seconds": 0.098,
+      "passed": true
+    },
+    {
+      "frozen": false,
+      "scenario": "cooperative",
+      "runtime": "D:\\Harness_Work_ZCode\\PamirIceLakeArchive-main\\output\\关闭验证\\1.3.0\\source-cooperative用户数据",
+      "checks": {
+        "worker_entered": true,
+        "window_hidden_immediately": true,
+        "close_handler_nonblocking": true,
+        "no_pending_terrain": true,
+        "series_cancel_requested": true,
+        "process_exited_within_5_seconds": true,
+        "partial_observations_saved": true,
+        "cooperative_normal_teardown": true
+      },
+      "errors": [],
+      "note": "Blocked reads are injected regression fixtures; no measured lake values are asserted.",
+      "expected_saved_points": [
+        {
+          "date": "2001-01-01",
+          "year": 2001,
+          "area_km2": 0.123,
+          "valid_px": 1,
+          "valid_frac": 1,
+          "tile": "fixture",
+          "cloud": 0,
+          "scene": "close-check-fixture",
+          "ndwi_max": 0.5,
+          "water_frac": 0.1
+        }
+      ],
+      "close_requested_at": 1794733052.1189735,
+      "recovery_stem": "D:\\Harness_Work_ZCode\\PamirIceLakeArchive-main\\output\\关闭验证\\1.3.0\\source-cooperative用户数据\\recovery\\series-20261115-165732-116120-16552",
+      "normal_teardown": true,
+      "exit_code": 0,
+      "exit_after_close_seconds": 0.105,
+      "passed": true
+    },
+    {
+      "frozen": false,
+      "scenario": "series",
+      "runtime": "D:\\Harness_Work_ZCode\\PamirIceLakeArchive-main\\output\\关闭验证\\1.3.0\\source-series用户数据",
+      "checks": {
+        "worker_entered": true,
+        "window_hidden_immediately": true,
+        "close_handler_nonblocking": true,
+        "no_pending_terrain": true,
+        "series_cancel_requested": true,
+        "process_exited_within_5_seconds": true,
+        "partial_observations_saved": true
+      },
+      "errors": [],
+      "note": "Blocked reads are injected regression fixtures; no measured lake values are asserted.",
+      "expected_saved_points": [
+        {
+          "date": "2001-01-01",
+          "year": 2001,
+          "area_km2": 0.123,
+          "valid_px": 1,
+          "valid_frac": 1,
+          "tile": "fixture",
+          "cloud": 0,
+          "scene": "close-check-fixture",
+          "ndwi_max": 0.5,
+          "water_frac": 0.1
+        }
+      ],
+      "close_requested_at": 1794733053.6649723,
+      "recovery_stem": "D:\\Harness_Work_ZCode\\PamirIceLakeArchive-main\\output\\关闭验证\\1.3.0\\source-series用户数据\\recovery\\series-20261115-165733-662061-37876",
+      "exit_code": 0,
+      "exit_after_close_seconds": 3.101,
+      "passed": true
+    },
+    {
+      "frozen": false,
+      "scenario": "terrain",
+      "runtime": "D:\\Harness_Work_ZCode\\PamirIceLakeArchive-main\\output\\关闭验证\\1.3.0\\source-terrain用户数据",
+      "checks": {
+        "worker_entered": true,
+        "window_hidden_immediately": true,
+        "close_handler_nonblocking": true,
+        "no_pending_terrain": true,
+        "process_exited_within_5_seconds": true
+      },
+      "errors": [],
+      "note": "Blocked reads are injected regression fixtures; no measured lake values are asserted.",
+      "expected_saved_points": [],
+      "close_requested_at": 1794733058.3238628,
+      "recovery_stem": "",
+      "exit_code": 0,
+      "exit_after_close_seconds": 3.083,
+      "passed": true
+    },
+    {
+      "frozen": false,
+      "scenario": "latest",
+      "runtime": "D:\\Harness_Work_ZCode\\PamirIceLakeArchive-main\\output\\关闭验证\\1.3.0\\source-latest用户数据",
+      "checks": {
+        "worker_entered": true,
+        "window_hidden_immediately": true,
+        "close_handler_nonblocking": true,
+        "no_pending_terrain": true,
+        "process_exited_within_5_seconds": true
+      },
+      "errors": [],
+      "note": "Blocked reads are injected regression fixtures; no measured lake values are asserted.",
+      "expected_saved_points": [],
+      "close_requested_at": 1794733062.9054935,
+      "recovery_stem": "",
+      "exit_code": 0,
+      "exit_after_close_seconds": 3.075,
+      "passed": true
+    },
+    {
+      "frozen": false,
+      "scenario": "extract",
+      "runtime": "D:\\Harness_Work_ZCode\\PamirIceLakeArchive-main\\output\\关闭验证\\1.3.0\\source-extract用户数据",
+      "checks": {
+        "worker_entered": true,
+        "window_hidden_immediately": true,
+        "close_handler_nonblocking": true,
+        "no_pending_terrain": true,
+        "process_exited_within_5_seconds": true
+      },
+      "errors": [],
+      "note": "Blocked reads are injected regression fixtures; no measured lake values are asserted.",
+      "expected_saved_points": [],
+      "close_requested_at": 1794733067.4147205,
+      "recovery_stem": "",
+      "exit_code": 0,
+      "exit_after_close_seconds": 3.081,
+      "passed": true
+    },
+    {
+      "frozen": false,
+      "scenario": "busy_flag_race",
+      "runtime": "D:\\Harness_Work_ZCode\\PamirIceLakeArchive-main\\output\\关闭验证\\1.3.0\\source-busy_flag_race用户数据",
+      "checks": {
+        "worker_entered": true,
+        "window_hidden_immediately": true,
+        "close_handler_nonblocking": true,
+        "no_pending_terrain": true,
+        "series_cancel_requested": true,
+        "process_exited_within_5_seconds": true,
+        "partial_observations_saved": true
+      },
+      "errors": [],
+      "note": "Blocked reads are injected regression fixtures; no measured lake values are asserted.",
+      "expected_saved_points": [
+        {
+          "date": "2001-01-01",
+          "year": 2001,
+          "area_km2": 0.123,
+          "valid_px": 1,
+          "valid_frac": 1,
+          "tile": "fixture",
+          "cloud": 0,
+          "scene": "close-check-fixture",
+          "ndwi_max": 0.5,
+          "water_frac": 0.1
+        }
+      ],
+      "close_requested_at": 1794733071.9232657,
+      "recovery_stem": "D:\\Harness_Work_ZCode\\PamirIceLakeArchive-main\\output\\关闭验证\\1.3.0\\source-busy_flag_race用户数据\\recovery\\series-20261115-165751-918727-38748",
+      "exit_code": 0,
+      "exit_after_close_seconds": 3.025,
+      "passed": true
+    }
+  ]
+}
